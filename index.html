@@ -935,6 +935,7 @@
   .item-grip { display: grid; place-items: center; padding: 4px 0; color: var(--muted); cursor: grab; touch-action: none; flex: none; }
   .item-grip:hover { color: var(--text); }
   .item.item-dragging { position: relative; z-index: 2; background: var(--surface); border-color: var(--primary); box-shadow: var(--shadow-lg); }
+  .st-flags { display: flex; flex-direction: column; gap: 3px; }
   .clear-prio { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); white-space: nowrap; cursor: pointer; }
   .clear-prio input { margin: 0; accent-color: var(--primary); }
   .add-row { display: flex; gap: 8px; }
@@ -1667,6 +1668,7 @@
         if (k === 'statuses') {
           item.clearPriority = typeof x.clearPriority === 'boolean' ? x.clearPriority : defaultClear(item.name);
           item.kind = typeof x.kind === 'string' ? (ST_KINDS.indexOf(x.kind) >= 0 ? x.kind : '') : inferKind(item.name);
+          item.showOs = typeof x.showOs === 'boolean' ? x.showOs : defaultShowOs(item.kind, item.name);
         }
         return item;
       });
@@ -1761,6 +1763,10 @@
   function stKind(statusId) { var s = byId(state.statuses, statusId); return s ? (s.kind || '') : ''; }
   var KIND_LABEL = { work: 'Andamento', rev: 'Revisão', conf: 'Conferência', done: 'Concluído', wait: 'Espera' };
   /* Status que, por padrão, zeram a prioridade ao receber um projeto */
+  /* Quem ainda não tem a opção "Ordem de serviço": revisão, conferência, concluído e aguardando pagamento já vêm marcados */
+  function defaultShowOs(kind, name) {
+    return kind === 'rev' || kind === 'conf' || kind === 'done' || norm(name).indexOf('pagamento') >= 0;
+  }
   function defaultClear(name) {
     var n = norm(name);
     return n.indexOf('nao inicia') >= 0 || n.indexOf('em espera') >= 0 || n.indexOf('conclu') >= 0;
@@ -2433,7 +2439,7 @@
   ];
   var LISTS = [
     { key: 'priorities', title: 'Prioridades', sub: 'Arraste pelo ícone ⋮⋮ para mudar a ordem.', field: 'priorityId', noun: 'prioridade' },
-    { key: 'statuses', title: 'Status', sub: 'Arraste pelo ícone ⋮⋮ para mudar a ordem. Ela define a ordem das caixas e das colunas do Board. Com "Zera prioridade" marcado, o projeto que entra nesse status fica Sem prioridade. Pode renomear os status à vontade: o gestor guarda a função de cada um (andamento, revisão, conferência, concluído).', field: 'statusId', noun: 'status' },
+    { key: 'statuses', title: 'Status', sub: 'Arraste pelo ícone ⋮⋮ para mudar a ordem. Ela define a ordem das caixas e das colunas do Board. Com "Zera prioridade" marcado, o projeto que entra nesse status fica Sem prioridade. Com "Ordem de serviço" marcado, a ficha do projeto nesse status mostra o botão Ordem de serviço. Pode renomear os status à vontade: o gestor guarda a função de cada um (andamento, revisão, conferência, concluído).', field: 'statusId', noun: 'status' },
     { key: 'types', title: 'Disciplinas', sub: 'Arraste pelo ícone ⋮⋮ para mudar a ordem. Um projeto pode ter mais de uma disciplina.', field: 'typeIds', noun: 'esta disciplina' }
   ];
 
@@ -3576,7 +3582,8 @@
         '<button type="button" class="swatch" data-action="color" style="background:' + esc(it.color) + '" title="Escolher cor" aria-label="Escolher cor"></button>' +
         '<input class="input item-name" data-action="rename" value="' + esc(it.name) + '" maxlength="40" aria-label="Nome"' + (def.key === 'statuses' && it.kind ? ' title="Função no gestor: ' + KIND_LABEL[it.kind] + '. Pode renomear que a função continua."' : '') + '>' +
         (def.key === 'statuses'
-          ? '<label class="clear-prio" title="Ao mover um projeto para este status, a prioridade vira Sem prioridade"><input type="checkbox" data-action="clearprio"' + (it.clearPriority ? ' checked' : '') + '>Zera prioridade</label>'
+          ? '<span class="st-flags"><label class="clear-prio" title="Ao mover um projeto para este status, a prioridade vira Sem prioridade"><input type="checkbox" data-action="clearprio"' + (it.clearPriority ? ' checked' : '') + '>Zera prioridade</label>' +
+            '<label class="clear-prio" title="Na ficha do projeto que está neste status aparece o botão Ordem de serviço"><input type="checkbox" data-action="showos"' + (it.showOs ? ' checked' : '') + '>Ordem de serviço</label></span>'
           : '') +
         '<span class="usage">' + usage(def.field, it.id) + ' proj.</span>' +
         '<button type="button" class="icon-btn sm danger" data-action="remove" title="Remover">✕</button>' +
@@ -4025,6 +4032,9 @@
     if (input.dataset.action === 'clearprio') {
       var st = byId(state.statuses, li.dataset.id);
       if (st) { st.clearPriority = input.checked; save(); }
+    } else if (input.dataset.action === 'showos') {
+      var sto = byId(state.statuses, li.dataset.id);
+      if (sto) { sto.showOs = input.checked; save(); }
     } else if (input.dataset.action === 'rename') {
       var item = byId(state[input.closest('[data-list]').dataset.list], li.dataset.id);
       if (item) input.value = item.name;
@@ -4134,6 +4144,7 @@
         novo.clearPriority = false;
         var nk = inferKind(novo.name);
         novo.kind = nk && !state.statuses.some(function (x) { return x.kind === nk; }) ? nk : '';
+        novo.showOs = false;
       }
       state[key].push(novo);
       save(); renderSettings(); refreshData();
@@ -4594,7 +4605,7 @@
   function cfgOf() {
     var o = { title: state.title };
     AUDIT_LISTS.forEach(function (l) {
-      o[l[0]] = state[l[0]].map(function (x) { return { id: x.id, name: x.name, color: x.color, clearPriority: x.clearPriority }; });
+      o[l[0]] = state[l[0]].map(function (x) { return { id: x.id, name: x.name, color: x.color, clearPriority: x.clearPriority, showOs: x.showOs }; });
     });
     return o;
   }
@@ -4611,6 +4622,7 @@
         if (old.name !== x.name) { audit('cfg', 'Renomeou ' + noun + ' "' + old.name + '" para "' + x.name + '".'); ch = true; }
         if (old.color !== x.color) { audit('cfg', 'Mudou a cor d' + noun.slice(0, 1) + ' ' + noun.slice(2) + ' "' + x.name + '".'); ch = true; }
         if (old.clearPriority !== x.clearPriority) { audit('cfg', (x.clearPriority ? 'Ligou' : 'Desligou') + ' "Zera prioridade" no status "' + x.name + '".'); ch = true; }
+        if (l[0] === 'statuses' && old.showOs !== undefined && old.showOs !== x.showOs) { audit('cfg', (x.showOs ? 'Ligou' : 'Desligou') + ' "Ordem de serviço" no status "' + x.name + '".'); ch = true; }
       });
       a.forEach(function (x) { if (idb.indexOf(x.id) < 0) { audit('cfg', 'Apagou ' + noun + ' "' + x.name + '".'); ch = true; } });
       var keep = ida.filter(function (id) { return idb.indexOf(id) >= 0; });
@@ -5274,7 +5286,7 @@
     renderResp();
     nameField.classList.remove('invalid');
     deleteBtn.hidden = !p;
-    $('#osBtn').hidden = !p || !isRevStatus(p.statusId);
+    $('#osBtn').hidden = !p || !showsOs(p.statusId);
     updateSendConfBtn();
     downOnBackdrop = false;
     closePop();
@@ -6179,6 +6191,7 @@
   var osDlg = $('#osDlg'), osForm = $('#osForm'), osBody = $('#osBody');
   var osSnap = null, osProjId = '';
   function isRevStatus(id) { return stKind(id) === 'rev'; }
+  function showsOs(id) { var st = byId(state.statuses, id); return !!(st && st.showOs); }
   function osWatch(check) {
     var now = {};
     state.projects.forEach(function (p) { now[p.id] = p.statusId; });
@@ -6383,9 +6396,10 @@
   }
 
   /* ---------- Versão ---------- */
-  var APP_VERSION = '3.8.0';
+  var APP_VERSION = '3.9.0';
   /* Histórico de versões: acrescentar a nova versão no topo a cada lançamento */
   var CHANGELOG = [
+    { v: '3.9.0', d: '27/11/2026', items: ['Status ganhou o quadradinho "Ordem de serviço": nos status marcados a ficha do projeto mostra o botão Ordem de serviço. Já vem marcado em Em revisão, Conferência, Aguardando pagamento e Concluído.'] },
     { v: '3.8.0', d: '27/11/2026', items: ['Número repetido: o gestor salva sozinho como 375.1, 375.2... e avisa. O campo Número só aceita dígitos; o .1 aparece cinza dentro do campo ao editar.'] },
     { v: '3.7.0', d: '27/11/2026', items: ['Quando duas pessoas salvam quase ao mesmo tempo, o gestor junta as mudanças das duas sozinho, sem pedir para recarregar e sem perder nada.', 'Adicionar usuário: primeiro grava a pessoa na equipe e só depois cria o acesso. O nome curto (primeiro nome) e o nome completo já ficam certos.', 'Todo usuário com acesso faz parte da equipe: quem tem senha e faltava na equipe (como o Tiago) entra sozinho, com o mesmo acesso e a mesma senha.', 'Remover usuário: primeiro apaga o acesso e só depois tira da equipe.'] },
     { v: '3.6.3', d: '18/11/2026', items: ['Mudança de andamento (%) não aparece mais nas mensagens do projeto. Continua só no Histórico de atividades das Configurações.'] },
