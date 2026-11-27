@@ -1001,6 +1001,9 @@
   textarea.autogrow { resize: none; overflow: hidden; }
   .name-row { display: flex; align-items: flex-end; gap: 8px; }
   .name-num { flex: 0 0 110px; display: flex; flex-direction: column; gap: 6px; }
+  .num-wrap { position: relative; display: flex; }
+  .num-wrap input { flex: 1; min-width: 0; }
+  .num-suf { position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); font-weight: 600; }
   .name-title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
   .name-row label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
   .name-sep { padding-bottom: 10px; font-weight: 700; color: var(--muted); }
@@ -1313,7 +1316,7 @@
         <div class="name-row">
           <div class="name-num">
             <label for="f-num">Número <span class="req">*</span></label>
-            <input id="f-num" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Ex.: 375">
+            <div class="num-wrap"><input id="f-num" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Ex.: 375"><span class="num-suf" id="numSuf" hidden title="Número repetido: o gestor coloca o .1, .2... sozinho"></span></div>
           </div>
           <span class="name-sep" aria-hidden="true">-</span>
           <div class="name-title">
@@ -2462,11 +2465,11 @@
   }
 
   function splitName(n) {
-    var m = /^\s*(\d+)\s*-\s*(.*?)\s*$/.exec(n || '');
+    var m = /^\s*(\d+(?:\.\d+)?)\s*-\s*(.*?)\s*$/.exec(n || '');
     return m ? { num: m[1], title: m[2] } : { num: '', title: (n || '').trim() };
   }
   function fmtName(n) {
-    var m = /^\s*(\d+)\s*-\s*(.*?)\s*$/.exec(n);
+    var m = /^\s*(\d+(?:\.\d+)?)\s*-\s*(.*?)\s*$/.exec(n);
     return m && m[2] ? m[1] + ' - ' + m[2] : n;
   }
   function hasRef(p, field, id) {
@@ -5243,7 +5246,9 @@
     editingId = p ? p.id : null;
     $('#modalTitle').textContent = p ? 'Editar projeto' : 'Novo projeto';
     var sp = splitName(p ? p.name : '');
-    fNum.value = sp.num;
+    fNum.value = sp.num.split('.')[0];
+    fNum.dataset.base = fNum.value; fNum.dataset.suf = sp.num.indexOf('.') >= 0 ? sp.num.slice(sp.num.indexOf('.')) : '';
+    numSufPaint();
     fName.value = sp.title;
     fDesc.value = p ? p.desc : '';
     fClient.value = p ? p.client : '';
@@ -5306,15 +5311,11 @@
       nameField.classList.add('invalid'); fName.focus(); return;
     }
     var cur = editingId ? byId(state.projects, editingId) : null;
-    var dup = state.projects.filter(function (x) { return x.id !== editingId && splitName(x.name).num === num; })[0];
-    if (dup && (!cur || splitName(cur.name).num !== num) && !form._dupOk) {
-      confirmBox('Número repetido', 'Já existe o projeto ' + fmtName(dup.name) + '. Quer salvar mesmo assim com o mesmo número?', 'Salvar mesmo assim').then(function (ok) {
-        if (ok) { form._dupOk = true; form.requestSubmit(); } else { fNum.focus(); fNum.select(); }
-      });
-      return;
-    }
-    form._dupOk = false;
-    var name = num + ' - ' + title;
+    var curNum = cur ? splitName(cur.name).num : '';
+    /* mesmo número de antes: fica como está (inclusive o .1); número novo: se repetir, o gestor põe .1, .2... */
+    var finalNum = cur && curNum.split('.')[0] === num ? curNum : freeNum(num, editingId);
+    var numMsg = finalNum !== num && finalNum !== curNum ? 'O número ' + num + ' já existia. Salvei como ' + finalNum + '.' : '';
+    var name = finalNum + ' - ' + title;
     var data = {
       name: name,
       desc: fDesc.value.trim(),
@@ -5338,13 +5339,13 @@
     if (p) {
       data.completedAt = nowDone ? (p.completedAt || isoOffset(0)) : '';
       Object.assign(p, data);
-      toast('Projeto atualizado.');
+      toast(numMsg || 'Projeto atualizado.');
     } else {
       data.createdAt = isoOffset(0);
       data.completedAt = nowDone ? isoOffset(0) : '';
       data.id = uid();
       state.projects.unshift(data);
-      toast('Projeto criado.');
+      toast(numMsg || 'Projeto criado.');
     }
     save();
     closeModal();
@@ -5356,7 +5357,28 @@
     var v = fNum.value.replace(/\D+/g, '');
     if (v !== fNum.value) fNum.value = v;
     nameField.classList.remove('invalid');
+    numSufPaint();
   });
+  /* mostra o .1 cinza logo depois do número, só enquanto o número for o mesmo do projeto */
+  function numSufPaint() {
+    var suf = $('#numSuf'), show = !!fNum.dataset.suf && fNum.value === fNum.dataset.base;
+    suf.hidden = !show;
+    if (!show) { fNum.style.paddingRight = ''; return; }
+    suf.textContent = fNum.dataset.suf;
+    var cs = getComputedStyle(fNum), c = numSufPaint.c || (numSufPaint.c = document.createElement('canvas').getContext('2d'));
+    c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    suf.style.font = c.font;
+    suf.style.left = (parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth) + c.measureText(fNum.value).width) + 'px';
+  }
+  /* próximo número livre: 375, se já existe vira 375.1, 375.2... */
+  function freeNum(base, exceptId) {
+    var used = state.projects.filter(function (x) { return x.id !== exceptId; }).map(function (x) { return splitName(x.name).num; })
+      .filter(function (n) { return n.split('.')[0] === base; });
+    if (!used.length) return base;
+    var max = 0;
+    used.forEach(function (n) { var k = n.indexOf('.') >= 0 ? Number(n.split('.')[1]) || 0 : 0; if (k > max) max = k; });
+    return base + '.' + (max + 1);
+  }
   function paintRange(el) { if (el) el.style.setProperty('--p', el.value / 100); }
   document.addEventListener('input', function (e) { if (e.target.classList && e.target.classList.contains('prog-range')) paintRange(e.target); }, true);
   $('#f-progress-range').addEventListener('input', function () { $('#f-progress').value = this.value; });
@@ -6361,9 +6383,10 @@
   }
 
   /* ---------- Versão ---------- */
-  var APP_VERSION = '3.7.0';
+  var APP_VERSION = '3.8.0';
   /* Histórico de versões: acrescentar a nova versão no topo a cada lançamento */
   var CHANGELOG = [
+    { v: '3.8.0', d: '27/11/2026', items: ['Número repetido: o gestor salva sozinho como 375.1, 375.2... e avisa. O campo Número só aceita dígitos; o .1 aparece cinza dentro do campo ao editar.'] },
     { v: '3.7.0', d: '27/11/2026', items: ['Quando duas pessoas salvam quase ao mesmo tempo, o gestor junta as mudanças das duas sozinho, sem pedir para recarregar e sem perder nada.', 'Adicionar usuário: primeiro grava a pessoa na equipe e só depois cria o acesso. O nome curto (primeiro nome) e o nome completo já ficam certos.', 'Todo usuário com acesso faz parte da equipe: quem tem senha e faltava na equipe (como o Tiago) entra sozinho, com o mesmo acesso e a mesma senha.', 'Remover usuário: primeiro apaga o acesso e só depois tira da equipe.'] },
     { v: '3.6.3', d: '18/11/2026', items: ['Mudança de andamento (%) não aparece mais nas mensagens do projeto. Continua só no Histórico de atividades das Configurações.'] },
     { v: '3.6.2', d: '18/11/2026', items: ['Conversa da ficha e recado do Pessoal: Enter envia a mensagem e Shift+Enter desce de linha. Com a lista de @ aberta, Enter continua escolhendo o nome.'] },
