@@ -52,11 +52,10 @@
         "v": 1,
         "kdf": "PBKDF2-SHA256",
         "iter": 310000,
-        "salt": "z2JAzItqk4hpn9lyGd73UQ==",
-        "iv": "Vi+PsvFBfY6V+x9Z",
-        "data": "RFlna/ehFgIBc2njNWgafTygfJTgKNQ8OEwq2vvUON2rI7NhweKv/LJwRrv7YPaedwAz84MNppAs1sKJmyV0DnF1nKpGEKALugS+VqtEtAcZoUdk7LlwlviMGWnvzo/9DB3p53AcsIKNO3haxA=="
-      },
-      "mustChange": true
+        "salt": "KRWIR7Q2xM9gaC5nj0lthA==",
+        "iv": "W22irJKvZC2l2tWQ",
+        "data": "drzatA42B0cBFJmDVR71lVF9CwIdvXggnE6G/VS0SvloGDR1MiI19sLF3k08z6BjfkvQnv8s6lhYBPvwkytUBU0aGQC93D/x2ceCwQIp2XVOKRVLbA8K+nEaXOEaCGqdYQ57yIwQPx5kQWxp7w=="
+      }
     }
   },
   "admins": [
