@@ -45,6 +45,18 @@
         "iv": "qw6expAXlzEKPWFY",
         "data": "V6Pn49ZdokuTfy7Pg/pVNU4cUvV3CIj7ED7DvbhfXzjndjHV6l9AdIzA8sb5pHRjHEsmR9nPbRwDN3WPX7HPwX07qhjqXGmEtl2KlSxHP7XgqV7mEk09EfRa0K0sZ68gwQFSDcczCCc5Qi+8+g=="
       }
+    },
+    "mwz24mrb50w8p": {
+      "name": "Tiago Duarte Pinheiro",
+      "lock": {
+        "v": 1,
+        "kdf": "PBKDF2-SHA256",
+        "iter": 310000,
+        "salt": "z2JAzItqk4hpn9lyGd73UQ==",
+        "iv": "Vi+PsvFBfY6V+x9Z",
+        "data": "RFlna/ehFgIBc2njNWgafTygfJTgKNQ8OEwq2vvUON2rI7NhweKv/LJwRrv7YPaedwAz84MNppAs1sKJmyV0DnF1nKpGEKALugS+VqtEtAcZoUdk7LlwlviMGWnvzo/9DB3p53AcsIKNO3haxA=="
+      },
+      "mustChange": true
     }
   },
   "admins": [
