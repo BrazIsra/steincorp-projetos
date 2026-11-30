@@ -2487,11 +2487,11 @@
     var ts = typesOf(p);
     if (!ts.length) return emptyLabel ? '<span class="muted">' + esc(emptyLabel) + '</span>' : '';
     return '<span class="tags">' + ts.map(function (t) {
-      return '<span class="tag" title="' + esc(t.name) + '" data-full="' + esc(t.name) + '" data-short="' + esc(shortName(t.name)) + '"><span class="dot" style="background:' + esc(t.color) + '"></span><span>' + esc(t.name) + '</span></span>';
+      return '<span class="tag" title="' + esc(t.name) + '" data-full="' + esc(t.name) + '" data-short="' + esc(typeShort(t.name)) + '"><span class="dot" style="background:' + esc(t.color) + '"></span><span>' + esc(t.name) + '</span></span>';
     }).join('') + '</span>';
   }
   /* Nome curto da disciplina: 3 letras (Arquitetônico = Arq). Siglas curtas (PPCI) ficam como estão. */
-  function shortName(n) {
+  function typeShort(n) {
     n = String(n || '').trim();
     if (n.length <= 4 && n === n.toUpperCase()) return n;
     return n.slice(0, 3);
@@ -5929,7 +5929,7 @@
   }
   function mineRow(p, kind) {
     /* disciplinas com a bolinha da cor, como no Quadro */
-    var discs = p.typeIds.map(function (id) { var t = byId(state.types, id); return t ? '<i class="mr-dot" style="background:' + esc(t.color) + '"></i><span class="mr-dn" title="' + esc(t.name) + '" data-short="' + esc(shortName(t.name)) + '">' + esc(t.name) + '</span>' : ''; }).filter(Boolean).join('<i class="mr-sep"></i>');
+    var discs = p.typeIds.map(function (id) { var t = byId(state.types, id); return t ? '<i class="mr-dot" style="background:' + esc(t.color) + '"></i><span class="mr-dn" title="' + esc(t.name) + '" data-short="' + esc(typeShort(t.name)) + '">' + esc(t.name) + '</span>' : ''; }).filter(Boolean).join('<i class="mr-sep"></i>');
     var sub = kind === 'check' ? esc('De ' + (p.responsibles.map(whoName).join(', ') || 'alguém')) :
       (kind === 'wait' ? esc('Com ' + whoName(p.checker) + ' para conferir') : (discs || esc(nameIn(state.statuses, p.statusId, ''))));
     var dim = (kind === 'mine' && isHiddenFor(p, mineWho())) || kind === 'wait';
@@ -6396,9 +6396,10 @@
   }
 
   /* ---------- Versão ---------- */
-  var APP_VERSION = '3.9.0';
+  var APP_VERSION = '3.9.1';
   /* Histórico de versões: acrescentar a nova versão no topo a cada lançamento */
   var CHANGELOG = [
+    { v: '3.9.1', d: '30/11/2026', items: ['Disciplinas voltaram a ficar só com as 3 letras (Hid, San, Elé...) quando não cabem, no Quadro e no Pessoal. Tinha parado de funcionar na 3.7.0.'] },
     { v: '3.9.0', d: '27/11/2026', items: ['Status ganhou o quadradinho "Ordem de serviço": nos status marcados a ficha do projeto mostra o botão Ordem de serviço. Já vem marcado em Em revisão, Conferência, Aguardando pagamento e Concluído.'] },
     { v: '3.8.0', d: '27/11/2026', items: ['Número repetido: o gestor salva sozinho como 375.1, 375.2... e avisa. O campo Número só aceita dígitos; o .1 aparece cinza dentro do campo ao editar.'] },
     { v: '3.7.0', d: '27/11/2026', items: ['Quando duas pessoas salvam quase ao mesmo tempo, o gestor junta as mudanças das duas sozinho, sem pedir para recarregar e sem perder nada.', 'Adicionar usuário: primeiro grava a pessoa na equipe e só depois cria o acesso. O nome curto (primeiro nome) e o nome completo já ficam certos.', 'Todo usuário com acesso faz parte da equipe: quem tem senha e faltava na equipe (como o Tiago) entra sozinho, com o mesmo acesso e a mesma senha.', 'Remover usuário: primeiro apaga o acesso e só depois tira da equipe.'] },
