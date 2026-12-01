@@ -654,6 +654,10 @@
   .due.soon svg { color: var(--warn); }
   .due.ok { color: #22a06b; font-weight: 600; }
   .due.ok svg { color: #22a06b; }
+  .due-pair { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .due-final { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .due-final b { width: 14px; text-align: center; font-size: 10px; font-weight: 800; border: 1px solid currentColor; border-radius: 4px; line-height: 13px; }
+  .due-final.late { color: var(--danger); font-weight: 700; }
   .avatars { display: inline-flex; align-items: center; flex: none; }
   .avatar {
     width: 26px; height: 26px; flex: none;
@@ -997,6 +1001,8 @@
   .modal-body { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; padding: 20px; }
   .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
   .field.full { grid-column: 1 / -1; }
+  .field-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; }
+  .field-pair input[type=date] { padding-left: 10px; padding-right: 8px; min-width: 0; }
   .field > label, .field > .label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
   .req { color: var(--danger); }
   textarea.autogrow { resize: none; overflow: hidden; }
@@ -1343,9 +1349,15 @@
         <label for="f-priority">Prioridade</label>
         <select id="f-priority"></select>
       </div>
-      <div class="field">
-        <label for="f-deadline">Prazo</label>
-        <input id="f-deadline" type="date">
+      <div class="field-pair">
+        <div class="field">
+          <label for="f-deadline" title="Prazo interno da equipe: é ele que vale na Agenda, nas cores e nos atrasados">Prazo projeto</label>
+          <input id="f-deadline" type="date">
+        </div>
+        <div class="field">
+          <label for="f-final" title="Prazo de entrega final ao cliente">Prazo final</label>
+          <input id="f-final" type="date">
+        </div>
       </div>
       <div class="field full" style="display:none"><!-- Cliente e Local / Obra saíram: o texto foi para a descrição -->
         <input id="f-client" autocomplete="off">
@@ -1680,7 +1692,7 @@
       return {
         id: String(p.id), name: fmtName(String(p.name || 'Sem nome')), desc: mergeClientLocation(mergeNotes(p.desc, p.notes), p.client, p.location),
         typeIds: Array.isArray(p.typeIds) ? p.typeIds.filter(Boolean) : (p.typeId ? [p.typeId] : []), client: '', statusId: p.statusId || '',
-        priorityId: p.priorityId || '', deadline: String(p.deadline || ''), location: '',
+        priorityId: p.priorityId || '', deadline: String(p.deadline || ''), finalDeadline: /^\d{4}-\d{2}-\d{2}$/.test(p.finalDeadline || '') ? p.finalDeadline : '', location: '',
         responsibles: Array.isArray(p.responsibles) ? p.responsibles.slice() : [],
         checker: typeof p.checker === 'string' ? p.checker : '',
         notes: '',
@@ -2720,6 +2732,14 @@
     }
     return '<span class="due ' + cls + '"' + (tip ? ' title="' + tip + '"' : '') + '>' + ICON.cal + pad(parts[2]) + '/' + pad(parts[1]) + '/' + parts[0] + '</span>';
   }
+  /* Coluna Prazo do Quadro: prazo projeto em cima; prazo final (F) embaixo, se tiver */
+  function dueCellHTML(p) {
+    if (!p.finalDeadline) return dueHTML(p);
+    var d = daysUntil(p.finalDeadline), late = !isDone(p) && d !== null && d < 0;
+    var tip = 'Prazo final: ' + fmtDate(p.finalDeadline) + (late ? ' (passou há ' + (-d) + ' dia(s))' : '');
+    return '<span class="due-pair"><span class="due-p" title="Prazo projeto">' + dueHTML(p) + '</span>' +
+      '<span class="due-final' + (late ? ' late' : '') + '" title="' + tip + '"><b>F</b>' + fmtDate(p.finalDeadline) + '</span></span>';
+  }
   function avatarsHTML(ids, showName) {
     var list = ids.map(function (id) { return byId(state.collaborators, id); }).filter(Boolean);
     if (!list.length) return '<span class="muted">-</span>';
@@ -2917,7 +2937,7 @@
       '<div class="cell handle" title="Arraste para mover">' + ICON.grip + '</div>' +
       '<div class="cell c-name"><div class="p-name">' + esc(p.name) + '</div>' + (sub ? '<div class="p-desc">' + esc(sub) + '</div>' : '') + flagsHTML(p) + '</div>' +
       '<div class="cell fill c-prio" data-label="Prioridade" tabindex="0" role="button" title="Clique para mudar a prioridade">' + pill(pr, 'Sem prioridade') + '</div>' +
-      '<div class="cell c-due" data-label="Prazo" tabindex="0" role="button" title="Clique para mudar o prazo">' + dueHTML(p) + '</div>' +
+      '<div class="cell c-due" data-label="Prazo" tabindex="0" role="button" title="Clique para mudar o prazo projeto">' + dueCellHTML(p) + '</div>' +
       '<div class="cell c-prog" data-label="Andamento" tabindex="0" role="button" title="' + esc(progTitle(p)) + '">' + progHTML(p.progress) + '</div>' +
       (isConfStatus(p.statusId)
         ? '<div class="cell c-resp c-chk" data-label="Conferente" tabindex="0" role="button" title="Clique para escolher o conferente"><span class="resp-wrap">' + avatarsHTML(p.checker ? [p.checker] : [], true) + '</span></div>'
@@ -4633,7 +4653,7 @@
   }
   function snapOf(p) {
     return { name: p.name, statusId: p.statusId, priorityId: p.priorityId, deadline: p.deadline, progress: p.progress,
-      responsibles: p.responsibles.slice(), typeIds: p.typeIds.slice(), desc: p.desc, notes: p.notes, client: p.client, location: p.location, checker: p.checker || '' };
+      finalDeadline: p.finalDeadline || '', responsibles: p.responsibles.slice(), typeIds: p.typeIds.slice(), desc: p.desc, notes: p.notes, client: p.client, location: p.location, checker: p.checker || '' };
   }
   function takeSnap() {
     snap = {}; fullSnap = {};
@@ -4680,7 +4700,10 @@
         pushLog(p, 'Mudou o andamento de ' + o.progress + '% para ' + p.progress + '%.', 'progress', o.progress); changed = true;
       }
       if (o.deadline !== p.deadline) {
-        pushLog(p, !o.deadline ? 'Definiu o prazo para ' + fmtDate(p.deadline) + '.' : (!p.deadline ? 'Removeu o prazo (era ' + fmtDate(o.deadline) + ').' : 'Mudou o prazo de ' + fmtDate(o.deadline) + ' para ' + fmtDate(p.deadline) + '.')); changed = true;
+        pushLog(p, !o.deadline ? 'Definiu o prazo projeto para ' + fmtDate(p.deadline) + '.' : (!p.deadline ? 'Removeu o prazo projeto (era ' + fmtDate(o.deadline) + ').' : 'Mudou o prazo projeto de ' + fmtDate(o.deadline) + ' para ' + fmtDate(p.deadline) + '.')); changed = true;
+      }
+      if ((o.finalDeadline || '') !== (p.finalDeadline || '') && o.finalDeadline !== undefined) {
+        pushLog(p, !o.finalDeadline ? 'Definiu o prazo final para ' + fmtDate(p.finalDeadline) + '.' : (!p.finalDeadline ? 'Removeu o prazo final (era ' + fmtDate(o.finalDeadline) + ').' : 'Mudou o prazo final de ' + fmtDate(o.finalDeadline) + ' para ' + fmtDate(p.finalDeadline) + '.')); changed = true;
       }
       var addR = p.responsibles.filter(function (x) { return o.responsibles.indexOf(x) < 0; });
       var remR = o.responsibles.filter(function (x) { return p.responsibles.indexOf(x) < 0; });
@@ -5265,6 +5288,7 @@
     fDesc.value = p ? p.desc : '';
     fClient.value = p ? p.client : '';
     fDeadline.value = p ? p.deadline : '';
+    $('#f-final').value = p ? (p.finalDeadline || '') : '';
     $('#f-progress').value = p ? p.progress : 0;
     $('#f-progress-range').value = p ? p.progress : 0;
     paintRange($('#f-progress-range'));
@@ -5336,6 +5360,7 @@
       statusId: fStatus.value,
       priorityId: fPriority.value,
       deadline: fDeadline.value,
+      finalDeadline: $('#f-final').value,
       location: fLocation.value.trim(),
       responsibles: respSel.slice(),
       checker: $('#f-checker').value,
@@ -6396,9 +6421,10 @@
   }
 
   /* ---------- Versão ---------- */
-  var APP_VERSION = '3.9.1';
+  var APP_VERSION = '3.10.0';
   /* Histórico de versões: acrescentar a nova versão no topo a cada lançamento */
   var CHANGELOG = [
+    { v: '3.10.0', d: '01/12/2026', items: ['Dois prazos: Prazo projeto (o de antes, que continua valendo na Agenda, nas cores, no Pessoal e nas Estatísticas) e Prazo final (entrega ao cliente).', 'Na ficha os dois ficam lado a lado. No Quadro o Prazo final aparece embaixo do prazo projeto, com a letra F, em vermelho se já passou.'] },
     { v: '3.9.1', d: '30/11/2026', items: ['Disciplinas voltaram a ficar só com as 3 letras (Hid, San, Elé...) quando não cabem, no Quadro e no Pessoal. Tinha parado de funcionar na 3.7.0.'] },
     { v: '3.9.0', d: '27/11/2026', items: ['Status ganhou o quadradinho "Ordem de serviço": nos status marcados a ficha do projeto mostra o botão Ordem de serviço. Já vem marcado em Em revisão, Conferência, Aguardando pagamento e Concluído.'] },
     { v: '3.8.0', d: '27/11/2026', items: ['Número repetido: o gestor salva sozinho como 375.1, 375.2... e avisa. O campo Número só aceita dígitos; o .1 aparece cinza dentro do campo ao editar.'] },
