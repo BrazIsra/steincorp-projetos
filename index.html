@@ -658,6 +658,8 @@
   .due-final { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
   .due-final b { width: 14px; text-align: center; font-size: 10px; font-weight: 800; border: 1px solid currentColor; border-radius: 4px; line-height: 13px; }
   .due-final.late { color: var(--danger); font-weight: 700; }
+  .due-final.soon { color: var(--warn); font-weight: 600; }
+  .due-final.ok { color: #22a06b; font-weight: 600; }
   .avatars { display: inline-flex; align-items: center; flex: none; }
   .avatar {
     width: 26px; height: 26px; flex: none;
@@ -2735,10 +2737,16 @@
   /* Coluna Prazo do Quadro: prazo projeto em cima; prazo final (F) embaixo, se tiver */
   function dueCellHTML(p) {
     if (!p.finalDeadline) return dueHTML(p);
-    var d = daysUntil(p.finalDeadline), late = !isDone(p) && d !== null && d < 0;
-    var tip = 'Prazo final: ' + fmtDate(p.finalDeadline) + (late ? ' (passou há ' + (-d) + ' dia(s))' : '');
+    /* mesmas cores do prazo projeto: vermelho atrasado ou hoje, amarelo até 2 dias, verde no prazo */
+    var d = daysUntil(p.finalDeadline), cls = '', tip = '';
+    if (!isDone(p) && d !== null) {
+      if (d < 0) { cls = 'late'; tip = ' (atrasado há ' + (-d) + ' dia(s))'; }
+      else if (d === 0) { cls = 'late'; tip = ' (vence hoje)'; }
+      else if (d <= 2) { cls = 'soon'; tip = ' (vence em ' + d + ' dia(s))'; }
+      else { cls = 'ok'; tip = ' (vence em ' + d + ' dias)'; }
+    }
     return '<span class="due-pair"><span class="due-p" title="Prazo projeto">' + dueHTML(p) + '</span>' +
-      '<span class="due-final' + (late ? ' late' : '') + '" title="' + tip + '"><b>F</b>' + fmtDate(p.finalDeadline) + '</span></span>';
+      '<span class="due-final ' + cls + '" title="Prazo final: ' + fmtDate(p.finalDeadline) + tip + '"><b>F</b>' + fmtDate(p.finalDeadline) + '</span></span>';
   }
   function avatarsHTML(ids, showName) {
     var list = ids.map(function (id) { return byId(state.collaborators, id); }).filter(Boolean);
@@ -6421,9 +6429,10 @@
   }
 
   /* ---------- Versão ---------- */
-  var APP_VERSION = '3.10.0';
+  var APP_VERSION = '3.10.1';
   /* Histórico de versões: acrescentar a nova versão no topo a cada lançamento */
   var CHANGELOG = [
+    { v: '3.10.1', d: '01/12/2026', items: ['Prazo final no Quadro muda de cor igual ao prazo projeto: verde no prazo, amarelo até 2 dias, vermelho no dia e atrasado.'] },
     { v: '3.10.0', d: '01/12/2026', items: ['Dois prazos: Prazo projeto (o de antes, que continua valendo na Agenda, nas cores, no Pessoal e nas Estatísticas) e Prazo final (entrega ao cliente).', 'Na ficha os dois ficam lado a lado. No Quadro o Prazo final aparece embaixo do prazo projeto, com a letra F, em vermelho se já passou.'] },
     { v: '3.9.1', d: '30/11/2026', items: ['Disciplinas voltaram a ficar só com as 3 letras (Hid, San, Elé...) quando não cabem, no Quadro e no Pessoal. Tinha parado de funcionar na 3.7.0.'] },
     { v: '3.9.0', d: '27/11/2026', items: ['Status ganhou o quadradinho "Ordem de serviço": nos status marcados a ficha do projeto mostra o botão Ordem de serviço. Já vem marcado em Em revisão, Conferência, Aguardando pagamento e Concluído.'] },
