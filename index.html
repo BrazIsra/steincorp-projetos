@@ -215,6 +215,15 @@
     .talk .msgs { max-height: 360px; }
   }
   .talk-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--primary-soft); }
+  .ck-box { padding: 10px 12px; border-radius: 10px; background: var(--primary-soft); display: flex; flex-direction: column; gap: 8px; }
+  .ck-title { font-size: 13px; font-weight: 700; }
+  .ck-title span { font-weight: 500; color: var(--muted); }
+  .ck-row { display: flex; align-items: center; gap: 4px 6px; flex-wrap: wrap; font-size: 13px; padding: 7px 8px; border-radius: 8px; background: var(--surface); }
+  .ck-row.late { box-shadow: inset 3px 0 0 var(--warn); }
+  .ck-row .ck-disc { margin-right: auto; }
+  .ck-row .btn.sm { padding: 3px 10px; }
+  .ck-row .ck-meta { order: 3; flex-basis: 100%; color: var(--muted); font-size: 12px; }
+  .ck-row .ck-wait { font-size: 12px; }
   .talk-actions .t { flex: 1; min-width: 180px; font-size: 13px; font-weight: 600; }
   .talk .btn.btn-ok { background: #22a06b; border-color: #22a06b; color: #fff; }
   .talk .btn.btn-ok:hover { filter: brightness(1.05); background: #22a06b; }
@@ -645,7 +654,13 @@
   .pill.sm { font-size: 11.5px; padding: 2px 8px; border-radius: 5px; }
   .pill-empty { background: var(--surface-2); color: var(--muted); border: 1px dashed var(--border); }
   .tag { display: inline-flex; align-items: center; gap: 6px; min-width: 0; font-size: 13px; }
-  .tag span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tag .tn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dmark { display: inline-flex; flex: none; width: 13px; height: 13px; margin-left: -2px; }
+  .dmark svg { width: 13px; height: 13px; }
+  .dmark.conf { color: #06b6d4; }
+  .dmark.ok { color: #22a06b; }
+  .tag.hl { padding: 0 6px 0 4px; margin: 0 -2px; border-radius: 999px; font-weight: 600; gap: 4px; }
+  .tag.dim { opacity: .45; }
   .due { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; white-space: nowrap; }
   .due svg { width: 14px; height: 14px; color: var(--muted); }
   .due.late { color: var(--danger); font-weight: 700; }
@@ -826,7 +841,28 @@
   .calc-note { display: none; font-weight: 400; font-size: 11.5px; color: var(--muted); }
   .field:has(#progField[hidden]) .calc-note { display: inline; }
   .dprog-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
-  .dprog-list .pp-row { grid-template-columns: 120px 1fr 40px; }
+  .dprog-list .pp-row { grid-template-columns: 120px 1fr 36px 24px; }
+  .pp-name .pp-tn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .dr-btn { width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px dashed var(--border); background: none; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .dr-btn svg { width: 14px; height: 14px; }
+  .dr-btn:hover { border-color: var(--primary); color: var(--primary); }
+  .dr-btn:not(.empty) { border: 0; }
+  .dr-btn .avatar { width: 22px; height: 22px; font-size: 10px; }
+  .dr-pop { position: fixed; z-index: 300; min-width: 210px; max-height: 320px; overflow: auto; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; gap: 2px; }
+  .dr-pop[hidden] { display: none; }
+  .dr-pop .t { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; padding: 4px 8px 6px; }
+  .dr-pop button { display: flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--text); font: inherit; font-size: 13px; text-align: left; padding: 6px 8px; border-radius: 7px; cursor: pointer; }
+  .dr-pop button:hover { background: var(--hover); }
+  .dr-pop button.on { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+  .dr-pop .dr-empty { font-size: 13px; color: var(--muted); padding: 4px 8px 8px; max-width: 220px; }
+  .dr-pop .dr-all { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); }
+  .dr-pop .dr-all svg { width: 16px; height: 16px; }
+  .adj-d { font-weight: 700; }
+  .send-items { display: flex; flex-direction: column; gap: 6px; }
+  .send-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .send-item:hover { background: var(--hover); }
+  .send-item input { margin: 0; accent-color: #22a06b; width: 16px; height: 16px; }
+  .send-item small { margin-left: auto; color: var(--muted); font-size: 12px; }
   .dprog-list[hidden], #progField[hidden] { display: none; }
   @media (max-width: 760px) { .dprog-list { grid-template-columns: 1fr; } }
   .disc-picker { display: flex; flex-wrap: wrap; gap: 6px; min-height: 40px; align-items: center; }
@@ -941,7 +977,8 @@
   .item-grip { display: grid; place-items: center; padding: 4px 0; color: var(--muted); cursor: grab; touch-action: none; flex: none; }
   .item-grip:hover { color: var(--text); }
   .item.item-dragging { position: relative; z-index: 2; background: var(--surface); border-color: var(--primary); box-shadow: var(--shadow-lg); }
-  .st-flags { display: flex; flex-direction: column; gap: 3px; }
+  .st-flags { display: flex; flex-direction: column; gap: 2px; }
+  .st-flags .usage { font-size: 11px; padding-left: 1px; }
   .clear-prio { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); white-space: nowrap; cursor: pointer; }
   .clear-prio input { margin: 0; accent-color: var(--primary); }
   .add-row { display: flex; gap: 8px; }
@@ -1180,6 +1217,12 @@
   /* colunas proporcionais como no Quadro, para não sobrar espaço vazio no meio */
   .mr { display: grid; grid-template-columns: minmax(220px, 2.6fr) minmax(100px, .8fr) minmax(170px, 1.3fr) minmax(190px, 1fr); align-items: center; gap: 14px; padding: 11px 16px; border-top: 1px solid var(--border); position: relative; }
   .mr:first-child { border-top: 0; }
+  .ck-disc { display: inline-flex; align-items: center; padding: 1px 8px 1px 6px; border-radius: 999px; color: var(--text); font-weight: 600; }
+  .ck-disc .mr-dot { margin-right: 5px; }
+  .ck-wait { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+  .ck-wait svg { width: 14px; height: 14px; flex: none; }
+  .ck-wait.late { color: var(--warn); font-weight: 700; }
+  .mr.ck-late { box-shadow: inset 3px 0 0 var(--warn); }
   .mr.flash { animation: mrFlash .9s ease; }
   .mr.has-eye { padding-left: 44px; }
   .mr-eye { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; padding: 3px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); opacity: .55; cursor: pointer; transition: opacity .15s, background .15s; }
@@ -1198,6 +1241,7 @@
   .mr-adj { flex: none; text-transform: none; font-size: 11px; }
   .mr-name b:hover { color: var(--primary); }
   .mr-name > span { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mr-dn + .dmark { margin-left: 3px; }
   .mr-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
   .mr-sep { display: inline-block; width: 10px; }
   .mr-due { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
@@ -1468,16 +1512,34 @@
   </div>
 </div>
 
+<div id="sendDlg" class="backdrop" hidden>
+  <form class="modal os-box" id="sendForm" novalidate>
+    <div class="modal-head"><h2 id="sendTitle">Enviar para conferência</h2></div>
+    <div class="modal-body">
+      <p class="os-sub" id="sendSub"></p>
+      <div class="field"><label id="sendAsk">Quais disciplinas vão para conferência?</label>
+        <div class="send-items" id="sendItems"></div></div>
+    </div>
+    <div class="modal-foot">
+      <div class="spacer"></div>
+      <button type="button" class="btn" id="sendCancel">Cancelar</button>
+      <button type="submit" class="btn btn-ok" id="sendSubmit">Enviar</button>
+    </div>
+  </form>
+</div>
+
 <!-- Ordem de serviço -->
 <div id="retDlg" class="backdrop" hidden>
   <form class="modal os-box" id="retForm" novalidate>
     <div class="modal-head"><h2 id="retTitle">Devolver com ajustes</h2></div>
     <div class="modal-body">
       <p class="os-sub" id="retSub"></p>
+      <div class="field" id="retDiscF" hidden><label>Quais disciplinas voltam com ajustes?</label>
+        <div class="send-items" id="retDiscs"></div></div>
       <div class="field"><label>O que precisa ser ajustado?</label>
         <div class="ret-items" id="retItems"></div>
         <button type="button" class="ret-add" id="retAdd">+ Adicionar ajuste</button></div>
-      <div class="field"><label for="retStatus">Voltar para</label><select id="retStatus"></select></div>
+      <div class="field" id="retStatusF"><label for="retStatus">Voltar para</label><select id="retStatus"></select></div>
     </div>
     <div class="modal-foot">
       <div class="spacer"></div>
@@ -1700,6 +1762,9 @@
         notes: '',
         progress: normProgress(p.progress, p.statusId, out.statuses),
         dprog: (p.dprog && typeof p.dprog === 'object') ? p.dprog : null,
+        dconf: (p.dconf && typeof p.dconf === 'object') ? p.dconf : null,
+        dresp: (p.dresp && typeof p.dresp === 'object') ? p.dresp : null,
+        dsent: (p.dsent && typeof p.dsent === 'object') ? p.dsent : null,
         createdAt: /^\d{4}-\d{2}-\d{2}$/.test(p.createdAt || '') ? p.createdAt : '',
         completedAt: /^\d{4}-\d{2}-\d{2}$/.test(p.completedAt || '') ? p.completedAt : '',
         comments: (Array.isArray(p.comments) ? p.comments : []).filter(function (c) { return c && c.text; }).map(function (c) {
@@ -1711,7 +1776,8 @@
           return o;
         }),
         adjustments: (Array.isArray(p.adjustments) ? p.adjustments : []).filter(function (a) { return a && a.text; }).map(function (a) {
-          return { id: String(a.id || ''), text: String(a.text), by: String(a.by || ''), at: String(a.at || ''), done: !!a.done, doneBy: String(a.doneBy || ''), doneAt: String(a.doneAt || '') };
+          return { id: String(a.id || ''), text: String(a.text), by: String(a.by || ''), at: String(a.at || ''), done: !!a.done, doneBy: String(a.doneBy || ''), doneAt: String(a.doneAt || ''),
+            tids: Array.isArray(a.tids) ? a.tids.map(String) : [] };
         }),
         hiddenFor: Array.isArray(p.hiddenFor) ? p.hiddenFor.map(String) : [],
         os: (Array.isArray(p.os) ? p.os : []).filter(function (o) { return o && o.n; }).map(function (o) {
@@ -1729,6 +1795,15 @@
       });
       p.dprog = dp;
       if (p.typeIds.length) p.progress = calcProg(p.typeIds, dp);
+      /* conferência por disciplina (conf / ok) e responsável de cada disciplina */
+      var dc = {}, dr = {};
+      p.typeIds.forEach(function (t) {
+        if (p.dconf && p.dconf[t] === 'conf') dc[t] = 'conf';
+        if (p.dresp && typeof p.dresp[t] === 'string' && p.dresp[t]) dr[t] = p.dresp[t];
+      });
+      var ds = {};
+      p.typeIds.forEach(function (t) { var x = p.dsent && p.dsent[t]; if (dc[t] === 'conf' && x && typeof x === 'object') ds[t] = { at: String(x.at || ''), by: String(x.by || '') }; });
+      p.dconf = dc; p.dresp = dr; p.dsent = ds;
     });
     var f = emptyFilters();
     var src = (d.filters && typeof d.filters === 'object') ? d.filters : {};
@@ -2482,6 +2557,96 @@
     if (clearsPriority(newStatus)) p.priorityId = noPriorityId();
     if (isDoneStatus(newStatus)) { p.progress = 100; p.typeIds.forEach(function (t) { p.dprog = p.dprog || {}; p.dprog[t] = 100; }); if (!p.completedAt) p.completedAt = isoOffset(0); }
     else p.completedAt = '';
+    fixDconf(p);
+  }
+
+  /* ---------- Conferência por disciplina ----------
+     p.dconf[disciplina] = 'conf' (em conferência); sem nada = em andamento (aprovada também volta para andamento).
+     Projeto em conferência sem nenhuma disciplina marcada (jeito antigo) = todas em conferência. */
+  function dState(p, t) {
+    if (isDoneStatus(p.statusId)) return 'ok';
+    var dc = p.dconf || {}, v = dc[t];
+    if (v === 'ok' || v === 'conf') return v;
+    if (isConfStatus(p.statusId) && !p.typeIds.some(function (x) { return dc[x] === 'conf'; })) return 'conf';
+    return 'work';
+  }
+  function discsIn(p, st) { return p.typeIds.filter(function (t) { return byId(state.types, t) && dState(p, t) === st; }); }
+  /* dono da disciplina: o responsável escolhido nela; se não tiver, os responsáveis do projeto */
+  function discOwners(p, t) { var o = (p.dresp || {})[t]; return o && byId(state.collaborators, o) ? [o] : p.responsibles.slice(); }
+  function ownersOf(p, ts) { var out = []; ts.forEach(function (t) { discOwners(p, t).forEach(function (id) { if (out.indexOf(id) < 0) out.push(id); }); }); return out; }
+  function myWork(p, who) { return discsIn(p, 'work').filter(function (t) { return discOwners(p, t).indexOf(who) >= 0; }); }
+  function typeNames(ts) { return ts.map(function (t) { return nameIn(state.types, t, ''); }).filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' e $1'); }
+  function workStatusId() {
+    var st = state.statuses.filter(function (x) { return x.kind === 'work'; })[0] || state.statuses.filter(function (x) { return !isConfStatus(x.id) && !isDoneStatus(x.id); })[0];
+    return st ? st.id : '';
+  }
+  /* limpa o que não vale mais: fora de conferência ninguém fica "em conferência"; reaberto com tudo aprovado volta tudo para andamento */
+  function fixDconf(p) {
+    var src = p.dconf || {}, dc = {};
+    Object.keys(src).forEach(function (t) {
+      if (p.typeIds.indexOf(t) < 0) return;
+      if (src[t] === 'conf' && isConfStatus(p.statusId)) dc[t] = 'conf';
+    });
+    if (!isDoneStatus(p.statusId) && p.typeIds.length && p.typeIds.every(function (t) { return dc[t] === 'ok'; })) dc = {};
+    p.dconf = dc;
+    var ds = {};
+    Object.keys(p.dsent || {}).forEach(function (t) { if (dc[t] === 'conf') ds[t] = p.dsent[t]; });
+    p.dsent = ds;
+  }
+  /* conferência separada por disciplina (não é o jeito antigo do projeto inteiro) */
+  function perDisc(p) { return p.typeIds.length > 1 && isConfStatus(p.statusId) && p.typeIds.some(function (t) { return (p.dconf || {})[t] === 'conf'; }); }
+  /* há quanto tempo a disciplina está esperando conferência */
+  function sentInfo(p, t) {
+    var x = (p.dsent || {})[t];
+    if (!x || !x.at) return { txt: '', late: false, by: '' };
+    var d = new Date(x.at); if (isNaN(d)) return { txt: '', late: false, by: x.by };
+    var a = new Date(d.getFullYear(), d.getMonth(), d.getDate()), n = new Date(); n.setHours(0, 0, 0, 0);
+    var days = Math.round((n - a) / 864e5);
+    return { txt: days <= 0 ? 'enviado hoje' : (days === 1 ? 'enviado ontem' : 'esperando há ' + days + ' dias'), late: days > 2, by: x.by, days: days };
+  }
+  var DM_IC = {
+    conf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+  /* sinal da disciplina: lupa = em conferência, ✓ = aprovada */
+  function dMark(p, t) {
+    if (isDoneStatus(p.statusId)) return '';
+    return dState(p, t) === 'conf' ? '<i class="dmark conf" title="Em conferência">' + DM_IC.conf + '</i>' : '';
+  }
+  /* Aprovar: aprova as disciplinas em conferência; se ainda falta alguma, o projeto volta para andamento */
+  /* Aprovar: em projeto com várias disciplinas, a disciplina aprovada volta para andamento (pode ter sido só uma parte
+     do trabalho e o resto vem depois). O projeto nunca vai sozinho para Concluído; isso é feito à mão.
+     Projeto com uma disciplina só (ou nenhuma): aprovar conclui o projeto, como sempre foi. */
+  function approveProject(p, only) {
+    var ts = only || discsIn(p, 'conf'), done = doneStatusId();
+    var multi = p.typeIds.filter(function (t) { return byId(state.types, t); }).length > 1;
+    skipStatusLog[p.id] = true;
+    if (!multi) {
+      if (!done) { toast('Crie um status "Concluído" em Configurações.'); return ''; }
+      p.dconf = {}; p.dsent = {};
+      changeStatus(p, done);
+      addComment(p, 'Aprovou o projeto. Movido para ' + byId(state.statuses, done).name + '.', 'sys');
+      return 'Projeto aprovado.';
+    }
+    var stillConf = discsIn(p, 'conf').filter(function (t) { return ts.indexOf(t) < 0; });
+    p.dconf = p.dconf || {};
+    stillConf.forEach(function (t) { p.dconf[t] = 'conf'; });
+    ts.forEach(function (t) { delete p.dconf[t]; if (p.dsent) delete p.dsent[t]; });
+    if (stillConf.length) { /* outras disciplinas continuam em conferência: o projeto fica na caixa Conferência */
+      addComment(p, 'Aprovou ' + typeNames(ts) + '. Continua em conferência: ' + typeNames(stillConf) + '.', 'sys');
+      return 'Aprovado: ' + typeNames(ts) + '. Continua em conferência: ' + typeNames(stillConf) + '.';
+    }
+    var w = workStatusId();
+    changeStatus(p, w);
+    addComment(p, 'Aprovou ' + typeNames(ts) + '. Voltou para ' + nameIn(state.statuses, w, '') + '.', 'sys');
+    return 'Aprovado: ' + typeNames(ts) + '. O projeto voltou para ' + nameIn(state.statuses, w, '') + '.';
+  }
+  /* Aprovar com escolha: se tem mais de uma disciplina em conferência, pergunta quais */
+  function askApprove(p, after) {
+    var cts = discsIn(p, 'conf');
+    var go = function (sel) { var m = approveProject(p, sel); if (m) after(m); };
+    if (cts.length > 1) askDiscs(fmtName(p.name), p.checker, p, cts, go, '', 'approve');
+    else go(null);
   }
 
   function splitName(n) {
@@ -2501,7 +2666,8 @@
     var ts = typesOf(p);
     if (!ts.length) return emptyLabel ? '<span class="muted">' + esc(emptyLabel) + '</span>' : '';
     return '<span class="tags">' + ts.map(function (t) {
-      return '<span class="tag" title="' + esc(t.name) + '" data-full="' + esc(t.name) + '" data-short="' + esc(typeShort(t.name)) + '"><span class="dot" style="background:' + esc(t.color) + '"></span><span>' + esc(t.name) + '</span></span>';
+      var mk = dMark(p, t.id), hl = perDisc(p) ? (dState(p, t.id) === 'conf' ? ' hl' : ' dim') : '';
+      return '<span class="tag' + hl + '"' + (hl === ' hl' ? ' style="background:' + esc(t.color) + '2e"' : '') + ' title="' + esc(t.name) + (mk ? ' · em conferência' : '') + '" data-full="' + esc(t.name) + '" data-short="' + esc(typeShort(t.name)) + '"><span class="dot" style="background:' + esc(t.color) + '"></span><span class="tn">' + esc(t.name) + '</span>' + mk + '</span>';
     }).join('') + '</span>';
   }
   /* Nome curto da disciplina: 3 letras (Arquitetônico = Arq). Siglas curtas (PPCI) ficam como estão. */
@@ -2514,10 +2680,10 @@
   function fitTypes() {
     $$('.c-type .tags').forEach(function (box) {
       var tags = $$('.tag[data-full]', box);
-      tags.forEach(function (t) { t.lastChild.textContent = t.dataset.full; });
+      tags.forEach(function (t) { t.querySelector('.tn').textContent = t.dataset.full; });
       var tops = {};
       tags.forEach(function (t) { tops[t.offsetTop] = 1; });
-      if (Object.keys(tops).length >= 3) tags.forEach(function (t) { t.lastChild.textContent = t.dataset.short; });
+      if (Object.keys(tops).length >= 3) tags.forEach(function (t) { t.querySelector('.tn').textContent = t.dataset.short; });
     });
   }
   /* Pessoal: se as disciplinas não cabem na linha, mostra só as 3 letras (igual ao Quadro) */
@@ -2788,7 +2954,12 @@
     return passFilter('resp', respForFilter(p)) && passFilter('priority', p.priorityId) && passFilter('type', p.typeIds);
   }
   /* filtro de colaborador segue a coluna: em conferência vale o conferente, nas outras caixas os responsáveis */
-  function respForFilter(p) { return isConfStatus(p.statusId) ? (p.checker ? [p.checker] : []) : p.responsibles; }
+  function respForFilter(p) {
+    if (!isConfStatus(p.statusId)) return p.responsibles;
+    var l = p.checker ? [p.checker] : [];
+    ownersOf(p, discsIn(p, 'work')).forEach(function (id) { if (l.indexOf(id) < 0) l.push(id); });
+    return l;
+  }
   function filteredProjects() {
     var q = norm(ui.search.trim());
     return state.projects.filter(function (p) {
@@ -3611,9 +3782,9 @@
         '<input class="input item-name" data-action="rename" value="' + esc(it.name) + '" maxlength="40" aria-label="Nome"' + (def.key === 'statuses' && it.kind ? ' title="Função no gestor: ' + KIND_LABEL[it.kind] + '. Pode renomear que a função continua."' : '') + '>' +
         (def.key === 'statuses'
           ? '<span class="st-flags"><label class="clear-prio" title="Ao mover um projeto para este status, a prioridade vira Sem prioridade"><input type="checkbox" data-action="clearprio"' + (it.clearPriority ? ' checked' : '') + '>Zera prioridade</label>' +
-            '<label class="clear-prio" title="Na ficha do projeto que está neste status aparece o botão Ordem de serviço"><input type="checkbox" data-action="showos"' + (it.showOs ? ' checked' : '') + '>Ordem de serviço</label></span>'
-          : '') +
-        '<span class="usage">' + usage(def.field, it.id) + ' proj.</span>' +
+            '<label class="clear-prio" title="Na ficha do projeto que está neste status aparece o botão Ordem de serviço"><input type="checkbox" data-action="showos"' + (it.showOs ? ' checked' : '') + '>Ordem de serviço</label>' +
+            '<span class="usage">' + usage(def.field, it.id) + ' proj.</span></span>' /* "N proj." embaixo, para sobrar espaço para o nome */
+          : '<span class="usage">' + usage(def.field, it.id) + ' proj.</span>') +
         '<button type="button" class="icon-btn sm danger" data-action="remove" title="Remover">✕</button>' +
         '</li>';
     }).join('');
@@ -4512,7 +4683,9 @@
   var downOnBackdrop = false;
 
   var discSel = [], discOpen = false;
-  var formDprog = {};
+  var formDprog = {}, formDconf = {}, formDresp = {};
+  /* projeto como está na ficha (ainda não salvo) */
+  function formP() { return { statusId: fStatus.value, typeIds: discSel.slice(), dconf: formDconf, dresp: formDresp, responsibles: respSel.slice() }; }
   function renderFormProg() {
     var on = discSel.length > 0, rg = $('#f-progress-range'), nb = $('#f-progress');
     rg.disabled = on; nb.disabled = on;
@@ -4526,11 +4699,14 @@
     var v = calcProg(ids, formDprog);
     rg.value = v; nb.value = v;
     $('#progGeral').textContent = v + '%';
+    var fp = formP();
     box.innerHTML = ids.map(function (t) {
-      var ty = byId(state.types, t), x = Number(formDprog[t]) || 0;
-      return '<div class="pp-row"><span class="pp-name"><span class="dot" style="background:' + esc(ty.color) + '"></span>' + esc(ty.name) + '</span>' +
+      var ty = byId(state.types, t), x = Number(formDprog[t]) || 0, o = formDresp[t] && byId(state.collaborators, formDresp[t]);
+      return '<div class="pp-row"><span class="pp-name"><span class="dot" style="background:' + esc(ty.color) + '"></span><span class="pp-tn">' + esc(ty.name) + '</span>' + dMark(fp, t) + '</span>' +
         '<input type="range" class="prog-range" data-fpt="' + esc(t) + '" min="0" max="100" step="5" value="' + x + '" style="--p:' + (x / 100) + '" aria-label="Andamento de ' + esc(ty.name) + '">' +
-        '<b data-fpn="' + esc(t) + '">' + x + '%</b></div>';
+        '<b data-fpn="' + esc(t) + '">' + x + '%</b>' + (respSel.length < 2 ? '<span></span></div>' :
+        '<button type="button" class="dr-btn' + (o ? '' : ' empty') + '" data-dr="' + esc(t) + '" title="' + (o ? 'Responsável por ' + esc(ty.name) + ': ' + esc(o.name) + '. Clique para trocar.' : 'Escolher o responsável por ' + esc(ty.name) + ' (sem escolha, valem os responsáveis do projeto)') + '">' +
+        (o ? '<span class="avatar xs" style="background:' + esc(o.color) + '">' + esc(initials(o.name)) + '</span>' : DR_IC) + '</button></div>');
     }).join('');
   }
   document.addEventListener('input', function (e) {
@@ -4544,6 +4720,48 @@
     $('#progGeral').textContent = g + '%';
     $('#f-progress').value = g; $('#f-progress-range').value = g;
   });
+  /* Responsável de cada disciplina: bolinha no fim da linha do andamento */
+  var DR_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 19.5a6.5 6.5 0 0 1 11.6-4"/><path d="M18.5 14v6M15.5 17h6"/></svg>';
+  var drPop = document.createElement('div');
+  drPop.className = 'dr-pop'; drPop.hidden = true;
+  document.body.appendChild(drPop);
+  var drT = '';
+  function closeDr() { drPop.hidden = true; drT = ''; }
+  function openDr(btn, t) {
+    var ty = byId(state.types, t); if (!ty) return;
+    drT = t;
+    var cur = formDresp[t] || '';
+    /* só quem já é responsável pelo projeto; clicar de novo em quem está marcado tira */
+    var people = respSel.map(function (id) { return byId(state.collaborators, id); }).filter(Boolean);
+    drPop.innerHTML = '<div class="t">Responsável por ' + esc(ty.name) + '</div>' +
+      (people.length ? people.map(function (c) {
+        return '<button type="button" data-drp="' + esc(cur === c.id ? '' : c.id) + '"' + (cur === c.id ? ' class="on" title="Clique para tirar"' : '') + '><span class="avatar xs" style="background:' + esc(c.color) + '">' + esc(initials(c.name)) + '</span>' + esc(c.name) + '</button>';
+      }).join('') : '<div class="dr-empty">Escolha primeiro os responsáveis do projeto.</div>');
+    drPop.hidden = false;
+    var r = btn.getBoundingClientRect(), h = drPop.offsetHeight, w = drPop.offsetWidth;
+    var top = r.bottom + 4 + h > window.innerHeight - 8 ? Math.max(8, r.top - 4 - h) : r.bottom + 4;
+    drPop.style.top = top + 'px';
+    drPop.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, r.right - w)) + 'px';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dr]');
+    if (b) { if (drT === b.dataset.dr && !drPop.hidden) closeDr(); else openDr(b, b.dataset.dr); return; }
+    var o = e.target.closest('[data-drp]');
+    if (o && drT) {
+      var id = o.dataset.drp;
+      if (id) {
+        formDresp[drT] = id;
+        /* se sobrou só um responsável sem disciplina, ele fica com as disciplinas que estão sem ninguém */
+        var used = Object.keys(formDresp).map(function (t) { return formDresp[t]; });
+        var left = respSel.filter(function (r) { return used.indexOf(r) < 0 && byId(state.collaborators, r); });
+        var empty = discSel.filter(function (t) { return !formDresp[t] && byId(state.types, t); });
+        if (left.length === 1 && empty.length) empty.forEach(function (t) { formDresp[t] = left[0]; });
+      } else delete formDresp[drT];
+      closeDr(); renderFormProg();
+    }
+  });
+  document.addEventListener('pointerdown', function (e) { if (!drPop.hidden && !drPop.contains(e.target) && !e.target.closest('[data-dr]')) closeDr(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !drPop.hidden) { e.preventDefault(); e.stopImmediatePropagation(); closeDr(); } }, true);
   function renderDisc() {
     var chosen = state.types.filter(function (t) { return discSel.indexOf(t.id) >= 0; });
     chosen.forEach(function (t) { if (formDprog[t.id] === undefined) formDprog[t.id] = 0; });
@@ -4661,6 +4879,7 @@
   }
   function snapOf(p) {
     return { name: p.name, statusId: p.statusId, priorityId: p.priorityId, deadline: p.deadline, progress: p.progress,
+      dconf: Object.assign({}, p.dconf || {}), dresp: Object.assign({}, p.dresp || {}),
       finalDeadline: p.finalDeadline || '', responsibles: p.responsibles.slice(), typeIds: p.typeIds.slice(), desc: p.desc, notes: p.notes, client: p.client, location: p.location, checker: p.checker || '' };
   }
   function takeSnap() {
@@ -4725,8 +4944,25 @@
       if ((o.checker || '') !== (p.checker || '')) {
         pushLog(p, p.checker ? 'Definiu ' + whoName(p.checker) + ' como conferente.' : 'Tirou o conferente (era ' + whoName(o.checker) + ').'); changed = true;
       }
-      /* entrou em conferência: avisa quem confere */
-      if (stChanged && p.checker && isConfStatus(p.statusId) && !isConfStatus(o.statusId) && p.checker !== currentUser()) {
+      /* responsável de cada disciplina */
+      if (o.dresp) p.typeIds.forEach(function (t) {
+        var a = o.dresp[t] || '', b = (p.dresp || {})[t] || '';
+        if (a === b) return;
+        pushLog(p, b ? 'Definiu ' + whoName(b) + ' como responsável por ' + nameIn(state.types, t, '') + '.' : 'Tirou ' + whoName(a) + ' de responsável por ' + nameIn(state.types, t, '') + '.'); changed = true;
+      });
+      /* disciplinas que entraram em conferência agora: avisa quem confere */
+      var oc = o.dconf || {}, newConf = p.typeIds.filter(function (t) { return (p.dconf || {})[t] === 'conf' && oc[t] !== 'conf'; });
+      if (newConf.length && isConfStatus(p.statusId) && o.dconf) {
+        p.dsent = p.dsent || {};
+        newConf.forEach(function (t) { p.dsent[t] = { at: nowISO(), by: currentUser() || '' }; });
+        if (p.checker && p.checker !== currentUser()) {
+          p.comments = p.comments || [];
+          p.comments.push({ id: uid(), by: currentUser() || '', at: nowISO(), text: 'Enviou ' + typeNames(newConf) + ' para ' + whoName(p.checker) + ' conferir.', kind: 'sys', ev: 'conf', notify: [p.checker] });
+        } else pushLog(p, 'Enviou ' + typeNames(newConf) + ' para conferência.');
+        changed = true;
+      }
+      /* entrou em conferência (projeto inteiro, jeito antigo): avisa quem confere */
+      else if (stChanged && p.checker && isConfStatus(p.statusId) && !isConfStatus(o.statusId) && p.checker !== currentUser()) {
         p.comments = p.comments || [];
         p.comments.push({ id: uid(), by: currentUser() || '', at: nowISO(), text: 'Enviou o projeto para ' + whoName(p.checker) + ' conferir.', kind: 'sys', ev: 'conf', notify: [p.checker] });
         changed = true;
@@ -4864,8 +5100,14 @@
     return last.at > ref;
   }
   function notifText(m) {
-    if (m.ev === 'conf') return whoName(m.by) + ' enviou para você conferir';
-    if (m.kind === 'sys') return whoName(m.by) + ' devolveu com ajustes';
+    if (m.ev === 'conf') {
+      var mc = /^Enviou (.+) para .+ conferir\.$/.exec(m.text || ''), dc = mc && mc[1] !== 'o projeto' ? mc[1] : '';
+      return whoName(m.by) + ' enviou ' + (dc ? dc + ' ' : '') + 'para você conferir';
+    }
+    if (m.kind === 'sys') {
+      var mr = /^Devolveu (.+?) com \d+ ajuste/.exec(m.text || '');
+      return whoName(m.by) + ' devolveu ' + (mr ? mr[1] + ' ' : '') + 'com ajustes';
+    }
     return whoName(m.by) + ' mencionou você: ' + m.text;
   }
   var bellOpen = false;
@@ -4982,14 +5224,17 @@
   /* Seção de conversa dentro da ficha do projeto */
   var talkUi = { ret: false };
   function syncStatusFields(p) {
+    formDconf = Object.assign({}, p.dconf || {});
     fStatus.value = p.statusId;
     if (fPriority && byId(state.priorities, p.priorityId) !== undefined) fPriority.value = p.priorityId;
     $('#f-progress').value = p.progress; $('#f-progress-range').value = p.progress; paintRange($('#f-progress-range'));
+    renderFormProg();
     updateSendConfBtn();
   }
   /* Botão "Enviar para conferência": só em projeto já criado, fora de conferência e não concluído */
   function updateSendConfBtn() {
-    $('#sendConfBtn').hidden = !editingId || !confStatusId() || isConfStatus(fStatus.value) || isDoneStatus(fStatus.value);
+    var fp = formP();
+    $('#sendConfBtn').hidden = !editingId || !confStatusId() || isDoneStatus(fStatus.value) || (isConfStatus(fStatus.value) && !discsIn(fp, 'work').length);
   }
   function renderTalk() {
     var box = $('#talkBox');
@@ -5000,6 +5245,18 @@
     var me = currentUser();
     var html = '<div class="talk-head">Conversa e ajustes</div>';
     if (isConfStatus(p.statusId)) {
+      var cts = discsIn(p, 'conf');
+      if (perDisc(p)) {
+        /* uma linha por disciplina: quem fez, há quanto tempo espera, aprovar ou devolver só ela */
+        var ctsO = cts.slice().sort(function (a, b) { var x = ((p.dsent || {})[a] || {}).at || '', y = ((p.dsent || {})[b] || {}).at || ''; return x < y ? -1 : (x > y ? 1 : 0); });
+        html += '<div class="ck-box"><div class="ck-title">Para conferir' + (p.checker ? ' <span>· ' + esc(whoName(p.checker)) + '</span>' : '') + '</div>' + ctsO.map(function (t) {
+          var ty = byId(state.types, t), si = sentInfo(p, t);
+          return '<div class="ck-row' + (si.late ? ' late' : '') + '"><span class="ck-disc" style="background:' + esc(ty.color) + '2e"><i class="mr-dot" style="background:' + esc(ty.color) + '"></i>' + esc(ty.name) + '</span>' +
+            '<span class="ck-meta">de ' + esc(ownersOf(p, [t]).map(whoName).join(', ')) + (si.txt ? ' · <span class="ck-wait' + (si.late ? ' late' : '') + '">' + esc(si.txt) + '</span>' : '') + '</span>' +
+            '<button type="button" class="btn btn-danger sm" data-talk="ret-open" data-t="' + esc(t) + '">Devolver</button>' +
+            '<button type="button" class="btn btn-ok sm" data-talk="approve" data-t="' + esc(t) + '">Aprovar</button></div>';
+        }).join('') + '</div>';
+      } else
       html += '<div class="talk-actions"><span class="t">Este projeto está em conferência.</span>' +
         '<button type="button" class="btn btn-ok sm" data-talk="approve">Aprovar</button>' +
         (talkUi.ret ? '' : '<button type="button" class="btn btn-danger sm" data-talk="ret-open">Devolver com ajustes</button>') + '</div>'; /* some quando o formulário de ajustes abre */
@@ -5021,7 +5278,7 @@
       html += '<div class="adj-box' + (pend ? '' : ' ok') + '"><div class="adj-title">' + (pend ? '⚠ ' : '✓ ') + 'Ajustes (' + (adjs.length - pend) + ' de ' + adjs.length + ' feitos)</div><div class="adj-list">' +
         adjs.map(function (a) {
           return '<label class="adj' + (a.done ? ' done' : '') + '"><input type="checkbox" data-adj="' + esc(a.id) + '"' + (a.done ? ' checked' : '') + '>' +
-            '<span><span class="adj-t">' + esc(a.text) + '</span><small>Pedido por ' + esc(whoName(a.by)) + ' em ' + fmtWhen(a.at) +
+            '<span><span class="adj-t">' + (a.tids && a.tids.length ? '<b class="adj-d">' + esc(typeNames(a.tids)) + ':</b> ' : '') + esc(a.text) + '</span><small>Pedido por ' + esc(whoName(a.by)) + ' em ' + fmtWhen(a.at) +
             (a.done ? ' · feito por ' + esc(whoName(a.doneBy)) + ' em ' + fmtWhen(a.doneAt) : '') + '</small></span></label>';
         }).join('') + '</div>' +
         (!pend ? '<button type="button" class="btn sm" data-talk="adj-clear" style="margin-top:6px">Limpar ajustes feitos</button>' : '') + '</div>';
@@ -5041,13 +5298,19 @@
     var tt = $('#talk-text'); if (tt) { tt.classList.add('autogrow'); tt.addEventListener('input', function () { autoGrow(tt); }); attachMentionHL(tt); }
   }
   /* Devolver com ajustes: grava os itens, muda o status e avisa os responsáveis */
-  function returnProject(p, lines, to) {
+  function returnProject(p, lines, to, only) {
     var me = currentUser() || '', at = nowISO();
-    p.adjustments = (p.adjustments || []).concat(lines.map(function (x) { return { id: uid(), text: x, by: me, at: at, done: false, doneBy: '', doneAt: '' }; }));
+    /* só as disciplinas escolhidas voltam; os ajustes ficam marcados com elas */
+    var all = discsIn(p, 'conf'), ts = only && only.length ? only : all, tids = ts.length && ts.length < p.typeIds.length ? ts : [];
+    var stay = all.filter(function (t) { return ts.indexOf(t) < 0; });
+    p.adjustments = (p.adjustments || []).concat(lines.map(function (x) { return { id: uid(), text: x, by: me, at: at, done: false, doneBy: '', doneAt: '', tids: tids.slice() }; }));
+    p.dconf = p.dconf || {};
+    ts.forEach(function (t) { delete p.dconf[t]; if (p.dsent) delete p.dsent[t]; });
     skipStatusLog[p.id] = true;
-    changeStatus(p, to);
+    if (stay.length) { stay.forEach(function (t) { p.dconf[t] = 'conf'; }); to = p.statusId; } /* outras continuam em conferência */
+    else changeStatus(p, to);
     p.hiddenFor = [];
-    addComment(p, 'Devolveu com ' + lines.length + ' ajuste' + (lines.length > 1 ? 's' : '') + ':\n' + lines.map(function (x) { return '• ' + x; }).join('\n') + '\nVoltou para ' + byId(state.statuses, to).name + '.', 'sys', p.responsibles);
+    addComment(p, 'Devolveu ' + (tids.length ? typeNames(tids) + ' ' : '') + 'com ' + lines.length + ' ajuste' + (lines.length > 1 ? 's' : '') + ':\n' + lines.map(function (x) { return '• ' + x; }).join('\n') + (stay.length ? '\nContinua em conferência: ' + typeNames(stay) + '.' : '\nVoltou para ' + byId(state.statuses, to).name + '.'), 'sys', tids.length ? ownersOf(p, tids) : p.responsibles);
   }
   function retStatusOpts() {
     var opts = state.statuses.filter(function (x) { return !isConfStatus(x.id) && !isDoneStatus(x.id); });
@@ -5089,16 +5352,15 @@
       talkChanged(p);
       var t2 = $('#talk-text'); if (t2) t2.focus();
     } else if (a === 'approve') {
-      var done = doneStatusId();
-      if (!done) { toast('Crie um status "Concluído" em Configurações.'); return; }
-      skipStatusLog[p.id] = true;
-      changeStatus(p, done);
-      addComment(p, 'Aprovou o projeto. Movido para ' + byId(state.statuses, done).name + '.', 'sys');
-      syncStatusFields(p);
-      talkUi.ret = false;
-      talkChanged(p, 'Projeto aprovado.');
+      var afterAp = function (amsg) {
+        syncStatusFields(p);
+        talkUi.ret = false;
+        talkChanged(p, amsg);
+      };
+      if (b.dataset.t) { var am2 = approveProject(p, [b.dataset.t]); if (am2) afterAp(am2); }
+      else askApprove(p, afterAp);
     } else if (a === 'ret-open') {
-      openRet(p.id);
+      openRet(p.id, b.dataset.t || '');
     } else if (a === 'ret-cancel') {
       talkUi.ret = false; renderTalk();
     } else if (a === 'ret-send') {
@@ -5134,8 +5396,12 @@
       }
       else msg = 'Todos os ajustes feitos. Escolha quem vai conferir para mandar para a conferência.';
     }
-    if (cb.checked && !pendingAdj(p) && !isConfStatus(p.statusId) && confStatusId() && p.checker) {
+    var back = [];
+    (p.adjustments || []).forEach(function (x) { (x.tids || []).forEach(function (t) { if (p.typeIds.indexOf(t) >= 0 && back.indexOf(t) < 0 && dState(p, t) === 'work') back.push(t); }); });
+    if (cb.checked && !pendingAdj(p) && (!isConfStatus(p.statusId) || back.length) && confStatusId() && p.checker) {
       skipStatusLog[p.id] = true;
+      p.dconf = p.dconf || {};
+      back.forEach(function (t) { p.dconf[t] = 'conf'; });
       changeStatus(p, confStatusId());
       addComment(p, 'Concluiu todos os ajustes. Voltou para ' + byId(state.statuses, confStatusId()).name + '.', 'sys');
       syncStatusFields(p);
@@ -5308,6 +5574,9 @@
     var midPriority = state.priorities.length ? state.priorities[Math.floor(state.priorities.length / 2)].id : '';
     discSel = p ? p.typeIds.slice() : []; discOpen = false;
     formDprog = p ? Object.assign({}, p.dprog) : {};
+    formDconf = p ? Object.assign({}, p.dconf || {}) : {};
+    formDresp = p ? Object.assign({}, p.dresp || {}) : {};
+    closeDr();
     renderDisc();
     fillSelect(fStatus, state.statuses, p ? p.statusId : (preset.statusId !== undefined ? preset.statusId : firstStatus), 'Sem status');
     var startStatus = fStatus.value;
@@ -5316,6 +5585,7 @@
     fillSelect($('#f-checker'), state.collaborators, p ? p.checker : '', 'Ninguém definido');
     ui.respOpen = false;
     renderResp();
+    renderFormProg(); /* de novo, agora com o status e os responsáveis deste projeto */
     nameField.classList.remove('invalid');
     deleteBtn.hidden = !p;
     $('#osBtn').hidden = !p || !showsOs(p.statusId);
@@ -5375,8 +5645,13 @@
       notes: fNotes.value.trim(),
       progress: Math.max(0, Math.min(100, Math.round(Number($('#f-progress').value) || 0)))
     };
-    data.dprog = {};
-    data.typeIds.forEach(function (t) { data.dprog[t] = Number(formDprog[t]) || 0; });
+    data.dprog = {}; data.dconf = {}; data.dresp = {};
+    data.typeIds.forEach(function (t) {
+      data.dprog[t] = Number(formDprog[t]) || 0;
+      if (formDconf[t]) data.dconf[t] = formDconf[t];
+      if (formDresp[t]) { data.dresp[t] = formDresp[t]; if (data.responsibles.indexOf(formDresp[t]) < 0) data.responsibles.push(formDresp[t]); }
+    });
+    fixDconf(data);
     if (data.typeIds.length) data.progress = calcProg(data.typeIds, data.dprog);
     else if (p && !p.typeIds.length) { /* sem disciplinas: vale o que foi digitado */ }
     var p = editingId ? byId(state.projects, editingId) : null;
@@ -5436,22 +5711,60 @@
   });
   fStatus.addEventListener('change', function () {
     if (clearsPriority(fStatus.value)) fPriority.value = noPriorityId();
-    if (isDoneStatus(fStatus.value)) { discSel.forEach(function (t) { formDprog[t] = 100; }); renderFormProg(); $('#f-progress').value = 100; $('#f-progress-range').value = 100; paintRange($('#f-progress-range')); }
+    if (isDoneStatus(fStatus.value)) { discSel.forEach(function (t) { formDprog[t] = 100; }); $('#f-progress').value = 100; $('#f-progress-range').value = 100; paintRange($('#f-progress-range')); }
+    renderFormProg();
     updateSendConfBtn();
   });
   /* Salva a ficha como está (inclusive o conferente escolhido) já com o status de conferência.
      O histórico e o aviso no sininho saem pelo mesmo caminho de sempre (logChanges). */
   $('#sendConfBtn').addEventListener('click', function () {
-    var prevStatus = fStatus.value, prevPriority = fPriority.value;
-    var checker = $('#f-checker').value;
-    fStatus.value = confStatusId();
-    if (clearsPriority(fStatus.value)) fPriority.value = noPriorityId();
-    form.requestSubmit();
-    if (!modalEl.hidden) { /* faltou número ou título: nada foi salvo, volta como estava */
-      fStatus.value = prevStatus; fPriority.value = prevPriority;
-      return;
-    }
-    toast(checker ? 'Enviado para ' + whoName(checker) + ' conferir.' : 'Enviado para conferência. Sem conferente definido, ninguém foi avisado.');
+    var checker = $('#f-checker').value, fp = formP(), work = discsIn(fp, 'work');
+    var go = function (sel) {
+      var prevStatus = fStatus.value, prevPriority = fPriority.value, prevConf = Object.assign({}, formDconf);
+      sel.forEach(function (t) { formDconf[t] = 'conf'; });
+      fStatus.value = confStatusId();
+      if (clearsPriority(fStatus.value)) fPriority.value = noPriorityId();
+      form.requestSubmit();
+      if (!modalEl.hidden) { /* faltou número ou título: nada foi salvo, volta como estava */
+        fStatus.value = prevStatus; fPriority.value = prevPriority; formDconf = prevConf;
+        return;
+      }
+      var part = sel.length && sel.length < fp.typeIds.length ? ': ' + typeNames(sel) : '';
+      toast(checker ? 'Enviado para ' + whoName(checker) + ' conferir' + part + '.' : 'Enviado para conferência' + part + '. Sem conferente definido, ninguém foi avisado.');
+    };
+    if (work.length > 1) askDiscs(fName.value.trim() ? fNum.value + ' - ' + fName.value.trim() : '', checker, fp, work, go);
+    else go(work);
+  });
+  /* Escolher quais disciplinas vão para conferência */
+  var sendDlg = $('#sendDlg'), sendCb = null;
+  function askDiscs(title, checker, p, ts, cb, who, mode) {
+    var me = who || currentUser() || '', mine = ts.filter(function (t) { return discOwners(p, t).indexOf(me) >= 0; });
+    var def = mode === 'approve' ? ts : (mine.length && mine.length < ts.length ? mine : ts);
+    $('#sendTitle').textContent = mode === 'approve' ? 'Aprovar' : 'Enviar para conferência';
+    $('#sendAsk').textContent = mode === 'approve' ? 'Quais disciplinas você aprova?' : 'Quais disciplinas vão para conferência?';
+    $('#sendSubmit').textContent = mode === 'approve' ? 'Aprovar' : 'Enviar';
+    $('#sendSub').textContent = title + (mode === 'approve' ? '' : (checker ? ' · Conferente: ' + whoName(checker) : ' · Sem conferente definido'));
+    $('#sendItems').innerHTML = ts.map(function (t) {
+      var ty = byId(state.types, t);
+      return '<label class="send-item"><input type="checkbox" value="' + esc(t) + '"' + (def.indexOf(t) >= 0 ? ' checked' : '') + '>' +
+        '<span class="dot" style="background:' + esc(ty.color) + '"></span>' + esc(ty.name) +
+        '<small>' + esc(discOwners(p, t).map(whoName).join(', ')) + '</small></label>';
+    }).join('');
+    sendCb = cb;
+    sendDlg.hidden = false;
+    setTimeout(function () { $('#sendSubmit').focus(); }, 30);
+  }
+  function closeSend() { sendDlg.hidden = true; sendCb = null; }
+  $('#sendCancel').addEventListener('click', closeSend);
+  sendDlg.addEventListener('click', function (e) { if (e.target === sendDlg) closeSend(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sendDlg.hidden) { e.preventDefault(); e.stopImmediatePropagation(); closeSend(); } }, true);
+  $('#sendForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var sel = $$('#sendItems input:checked').map(function (x) { return x.value; });
+    if (!sel.length) { toast('Marque pelo menos uma disciplina.'); return; }
+    var cb = sendCb;
+    closeSend();
+    if (cb) cb(sel);
   });
   $$('[data-close]', modalEl).forEach(function (b) { b.addEventListener('click', closeModal); });
   modalEl.addEventListener('pointerdown', function (e) { downOnBackdrop = e.target === modalEl; });
@@ -5482,6 +5795,10 @@
         '<span class="avatar xs" style="background:' + esc(c.color) + '">' + esc(initials(c.name)) + '</span>' +
         '<span class="opt-name">' + esc(c.name) + '</span>' + (c.role ? '<span class="opt-count">' + esc(c.role) + '</span>' : '') + '</label>';
     }).join('') : '<div class="multi-empty">Nenhum colaborador cadastrado.<br>Cadastre na aba <b>Configurações</b>.</div>';
+    var lost = Object.keys(formDresp).filter(function (t) { return respSel.length < 2 || respSel.indexOf(formDresp[t]) < 0; });
+    var hasBtn = !!$('#dprogList .dr-btn');
+    if (!lost.length && discSel.length && hasBtn !== (respSel.length >= 2)) renderFormProg(); /* bolinha aparece/some conforme a quantidade de responsáveis */
+    if (lost.length) { lost.forEach(function (t) { delete formDresp[t]; }); renderFormProg(); }
     respBox.classList.toggle('open', ui.respOpen);
     respBox.innerHTML = '<div class="multi-trigger" tabindex="0" role="button" aria-haspopup="listbox" aria-expanded="' + ui.respOpen + '">' +
       chips + '<span class="caret">▾</span></div>' + (ui.respOpen ? '<div class="multi-panel" role="listbox">' + list + '</div>' : '');
@@ -5933,8 +6250,8 @@
     if (d <= 3) return '<span class="mr-due soon">Em ' + d + ' dias</span>';
     return '<span class="mr-due">' + fmtDate(p.deadline).slice(0, 5) + '</span>';
   }
-  function minePop(p) {
-    if (mineUi.popId !== p.id) return '';
+  function minePop(p, t) {
+    if (mineUi.popId !== p.id || (mineUi.popT || '') !== (t || '')) return '';
     if (mineUi.pop === 'date') {
       return '<div class="mr-pop"><div class="t">Mudar o prazo</div>' +
         '<button type="button" data-mq="d+1">+1 dia</button><button type="button" data-mq="d+7">+1 semana</button>' +
@@ -5960,13 +6277,17 @@
     var n = kind === 'mine' ? pendingAdj(p) : 0;
     return n ? '<span class="flag adj mr-adj" title="Voltou com ajustes. Clique para abrir a ficha e ver a lista.">⚠ ' + n + ' ajuste' + (n > 1 ? 's' : '') + '</span>' : '';
   }
-  function mineRow(p, kind) {
+  function mineRow(p, kind, ct) {
     /* disciplinas com a bolinha da cor, como no Quadro */
-    var discs = p.typeIds.map(function (id) { var t = byId(state.types, id); return t ? '<i class="mr-dot" style="background:' + esc(t.color) + '"></i><span class="mr-dn" title="' + esc(t.name) + '" data-short="' + esc(typeShort(t.name)) + '">' + esc(t.name) + '</span>' : ''; }).filter(Boolean).join('<i class="mr-sep"></i>');
-    var sub = kind === 'check' ? esc('De ' + (p.responsibles.map(whoName).join(', ') || 'alguém')) :
-      (kind === 'wait' ? esc('Com ' + whoName(p.checker) + ' para conferir') : (discs || esc(nameIn(state.statuses, p.statusId, ''))));
+    var discs = p.typeIds.map(function (id) { var t = byId(state.types, id); return t ? '<i class="mr-dot" style="background:' + esc(t.color) + '"></i><span class="mr-dn" title="' + esc(t.name) + '" data-short="' + esc(typeShort(t.name)) + '">' + esc(t.name) + '</span>' + dMark(p, id) : ''; }).filter(Boolean).join('<i class="mr-sep"></i>');
+    var cts = discsIn(p, 'conf'), cpart = cts.length && cts.length < p.typeIds.length ? ' · ' + typeNames(cts) : '';
+    var cty = ct ? byId(state.types, ct) : null, si = ct ? sentInfo(p, ct) : null;
+    var sub = cty ? '<span class="ck-disc" style="background:' + esc(cty.color) + '2e"><i class="mr-dot" style="background:' + esc(cty.color) + '"></i>' + esc(cty.name) + '</span> ' + esc('de ' + (ownersOf(p, [ct]).map(whoName).join(', ') || 'alguém')) :
+      kind === 'check' ? esc('De ' + ((cpart ? ownersOf(p, cts) : p.responsibles).map(whoName).join(', ') || 'alguém') + cpart) :
+      (kind === 'wait' ? esc('Com ' + whoName(p.checker) + ' para conferir' + cpart) : (discs || esc(nameIn(state.statuses, p.statusId, ''))));
     var dim = (kind === 'mine' && isHiddenFor(p, mineWho())) || kind === 'wait';
-    var h = '<div class="mr' + ' has-eye' + (dim ? ' dim' : '') + (mineUi.flash === p.id ? ' flash' : '') + (mineUi.popId === p.id ? ' open' : '') + '" data-mc="' + esc(p.id) + '">' +
+    var isOpen = mineUi.popId === p.id && (mineUi.popT || '') === (ct || '');
+    var h = '<div class="mr' + ' has-eye' + (dim ? ' dim' : '') + (si && si.late ? ' ck-late' : '') + (mineUi.flash === p.id ? ' flash' : '') + (isOpen ? ' open' : '') + '" data-mc="' + esc(p.id) + '"' + (ct ? ' data-mt="' + esc(ct) + '"' : '') + '>' +
       (kind === 'mine' ? '<button type="button" class="mr-eye" data-mq="eye" title="' + (dim ? 'Voltar a mostrar normal' : 'Terminei minha parte: mandar para Minha parte concluída') + '">' + (dim ? EYE_OFF : EYE_ON) + '</button>' : '') +
       (kind === 'check' ? '<span class="mr-eye fixed chk" title="Para você conferir">' + CLIP_IC + '</span>' : '') +
       (kind === 'wait' ? '<span class="mr-eye fixed" title="Em conferência com outra pessoa">' + CLIP_IC + '</span>' : '') +
@@ -5978,12 +6299,13 @@
         '<button type="button" class="mr-ic" data-mq="pop-note" title="Recado">' + MI.msg + '</button>' +
         (confStatusId() ? '<button type="button" class="mr-ic txt go" data-mq="conf" title="' + (p.checker ? 'Enviar para ' + esc(whoName(p.checker)) + ' conferir' : 'Escolher quem confere') + '">Conferência →</button>' : '') + '</div>';
     } else if (kind === 'check') {
-      h += '<div></div><div class="mr-act"><button type="button" class="mr-ic" data-mq="pop-note" title="Recado">' + MI.msg + '</button>' +
-        '<button type="button" class="mr-ic txt" data-mq="ret">Devolver</button><button type="button" class="mr-ic txt go" data-mq="approve">Aprovar</button></div>';
+      h += '<div class="ck-wait' + (si && si.late ? ' late' : '') + '">' + (si && si.txt ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' + esc(si.txt) : '') + '</div>' +
+        '<div class="mr-act"><button type="button" class="mr-ic" data-mq="pop-note" title="Recado">' + MI.msg + '</button>' +
+        '<button type="button" class="mr-ic txt" data-mq="ret"' + (cty ? ' title="Devolver ' + esc(cty.name) + ' com ajustes"' : '') + '>Devolver</button><button type="button" class="mr-ic txt go" data-mq="approve"' + (cty ? ' title="Aprovar ' + esc(cty.name) + '"' : '') + '>Aprovar</button></div>';
     } else {
       h += '<div></div><div></div>';
     }
-    return h + minePop(p) + '</div>';
+    return h + minePop(p, ct) + '</div>';
   }
   function renderMine() {
     if (!mineEl) return;
@@ -5991,9 +6313,17 @@
     var open = state.projects.filter(function (p) { return !isDoneStatus(p.statusId); });
     /* só Em andamento e Em revisão (Em espera e Não iniciado ficam de fora); em conferência vai na seção de baixo */
     var isWorking = function (p) { var k = stKind(p.statusId); return k === 'work' || k === 'rev'; };
-    var mine = open.filter(function (p) { return !isConfStatus(p.statusId) && isWorking(p) && p.responsibles.indexOf(me) >= 0; });
+    /* em conferência, quem ainda tem disciplina em andamento continua vendo o projeto em "Seus projetos" */
+    var mine = open.filter(function (p) { return isConfStatus(p.statusId) ? myWork(p, me).length > 0 : (isWorking(p) && p.responsibles.indexOf(me) >= 0); });
     var toCheck = open.filter(function (p) { return isConfStatus(p.statusId) && p.checker === me; });
-    var waiting = open.filter(function (p) { return isConfStatus(p.statusId) && p.checker !== me && p.responsibles.indexOf(me) >= 0; });
+    /* cada disciplina a conferir vira uma linha (as que esperam mais aparecem primeiro) */
+    var checkRows = [];
+    toCheck.forEach(function (p) {
+      if (perDisc(p)) discsIn(p, 'conf').map(function (t) { return { p: p, t: t, at: ((p.dsent || {})[t] || {}).at || '' }; })
+        .sort(function (a, b) { return a.at < b.at ? -1 : (a.at > b.at ? 1 : 0); }).forEach(function (r) { checkRows.push(r); });
+      else checkRows.push({ p: p, t: '', at: '' });
+    });
+    var waiting = open.filter(function (p) { return isConfStatus(p.statusId) && p.checker !== me && p.responsibles.indexOf(me) >= 0 && !myWork(p, me).length; });
     var byDue = function (a, b) { var x = a.deadline || '9999', y = b.deadline || '9999'; return x < y ? -1 : (x > y ? 1 : 0); };
     mine.sort(byDue); toCheck.sort(byDue); waiting.sort(byDue);
     var hid = mine.filter(function (p) { return isHiddenFor(p, me); });
@@ -6006,11 +6336,11 @@
     var box = function (n, label, cls) { return '<div class="mk' + (cls ? ' ' + cls : '') + '"><b>' + n + '</b><span>' + label + '</span></div>'; };
     var sum = box(going, 'em andamento', '') + box(late, late === 1 ? 'atrasado' : 'atrasados', late ? 'bad' : 'zero') +
       box(today, 'vence hoje', today ? 'today' : 'zero') +
-      box(toCheck.length, 'para conferir', toCheck.length ? 'chk' : 'zero');
+      box(checkRows.length, 'para conferir', checkRows.length ? 'chk' : 'zero');
     var html = '<div class="mine-head"><h2>Olá, ' + esc(whoName(me).split(' ')[0]) + '</h2><div class="mks">' + sum + '</div>' +
       '<label class="who">Ver de <select id="mineWho">' + state.collaborators.map(function (c) {
         return '<option value="' + esc(c.id) + '"' + (c.id === me ? ' selected' : '') + '>' + esc(c.name) + '</option>'; }).join('') + '</select></label></div>';
-    if (toCheck.length) html += '<div class="mine-sec">Para você conferir</div><div class="mine-list">' + toCheck.map(function (p) { return mineRow(p, 'check'); }).join('') + '</div>';
+    if (checkRows.length) html += '<div class="mine-sec">Para você conferir</div><div class="mine-list">' + checkRows.map(function (r) { return mineRow(r.p, 'check', r.t); }).join('') + '</div>';
     html += '<div class="mine-sec">Seus projetos</div><div class="mine-list">' + (mine.length ? mine.map(function (p) { return mineRow(p, 'mine'); }).join('') :
       '<div class="mine-empty">Nenhum projeto em andamento com você.</div>') + '</div>';
     if (waiting.length) html += '<div class="mine-sec">Em conferência</div><div class="mine-list">' + waiting.map(function (p) { return mineRow(p, 'wait'); }).join('') + '</div>';
@@ -6034,13 +6364,25 @@
     return isoDay(d);
   }
   var retDlg = $('#retDlg'), retId = '';
-  function openRet(id) {
+  var retOnly = '';
+  function openRet(id, only) {
     var p = byId(state.projects, id); if (!p) return;
-    retId = id;
-    $('#retSub').textContent = fmtName(p.name) + (p.responsibles.length ? ' · de ' + p.responsibles.map(whoName).join(', ') : '');
+    retId = id; retOnly = only || '';
+    var cts = only ? [only] : discsIn(p, 'conf'), cpart = cts.length && cts.length < p.typeIds.length, rw = cpart ? ownersOf(p, cts) : p.responsibles;
+    $('#retSub').textContent = fmtName(p.name) + (cpart ? ' · ' + typeNames(cts) : '') + (rw.length ? ' · de ' + rw.map(whoName).join(', ') : '');
     $('#retItems').innerHTML = '';
     retAddItem('');
     $('#retStatus').innerHTML = retStatusOpts();
+    /* mais de uma disciplina em conferência: escolhe quais voltam (as outras continuam em conferência) */
+    var many = !only && cts.length > 1;
+    $('#retDiscF').hidden = !many;
+    $('#retDiscs').innerHTML = many ? cts.map(function (t) {
+      var ty = byId(state.types, t);
+      return '<label class="send-item"><input type="checkbox" value="' + esc(t) + '" checked><span class="dot" style="background:' + esc(ty.color) + '"></span>' + esc(ty.name) +
+        '<small>' + esc(discOwners(p, t).map(whoName).join(', ')) + '</small></label>';
+    }).join('') : '';
+    retPaintStatus();
+    if (only) $('#retStatusF').hidden = discsIn(p, 'conf').length > 1;
     retDlg.hidden = false;
     setTimeout(function () { var f = $('#retItems input'); if (f) f.focus(); }, 30);
   }
@@ -6075,6 +6417,12 @@
     }
   });
   function closeRet() { retDlg.hidden = true; retId = ''; }
+  /* "Voltar para" só vale quando nenhuma disciplina fica em conferência */
+  function retPaintStatus() {
+    var boxes = $$('#retDiscs input');
+    $('#retStatusF').hidden = boxes.length > 0 && boxes.some(function (x) { return !x.checked; });
+  }
+  $('#retDiscs').addEventListener('change', retPaintStatus);
   $('#retCancel').addEventListener('click', closeRet);
   retDlg.addEventListener('click', function (e) { if (e.target === retDlg) closeRet(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !retDlg.hidden) { e.preventDefault(); e.stopImmediatePropagation(); closeRet(); } }, true); /* só fecha a caixinha, a ficha continua aberta */
@@ -6083,15 +6431,25 @@
     var p = byId(state.projects, retId); if (!p) { closeRet(); return; }
     var lines = $$('#retItems input').map(function (x) { return x.value.trim(); }).filter(Boolean);
     if (!lines.length) { $('#retItems input').focus(); toast('Escreva pelo menos um ajuste.'); return; }
-    returnProject(p, lines, $('#retStatus').value);
+    var rsel = retOnly ? [retOnly] : $$('#retDiscs input:checked').map(function (x) { return x.value; });
+    if ($$('#retDiscs input').length && !rsel.length) { toast('Marque pelo menos uma disciplina.'); return; }
+    var rwho = rsel.length ? ownersOf(p, rsel) : p.responsibles;
+    returnProject(p, lines, $('#retStatus').value, rsel);
     closeRet();
     if (editingId === p.id) { syncStatusFields(p); }
-    mineDone(p, 'Devolvido para ' + (p.responsibles.map(whoName).join(', ') || 'o responsável') + ' com ' + lines.length + ' ajuste' + (lines.length > 1 ? 's' : '') + '.');
+    mineDone(p, 'Devolvido para ' + (rwho.map(whoName).join(', ') || 'o responsável') + (rsel.length ? ' (' + typeNames(rsel) + ')' : '') + ' com ' + lines.length + ' ajuste' + (lines.length > 1 ? 's' : '') + '.');
     if (editingId === p.id) { markSeen(p.id); renderTalk(); }
   });
   function mineSendConf(p) {
-    changeStatus(p, confStatusId());
-    mineDone(p, 'Enviado para ' + whoName(p.checker) + ' conferir.');
+    var work = discsIn(p, 'work');
+    var go = function (sel) {
+      p.dconf = p.dconf || {};
+      sel.forEach(function (t) { p.dconf[t] = 'conf'; });
+      changeStatus(p, confStatusId());
+      mineDone(p, 'Enviado para ' + whoName(p.checker) + ' conferir' + (sel.length && sel.length < p.typeIds.length ? ': ' + typeNames(sel) : '') + '.');
+    };
+    if (work.length > 1) askDiscs(fmtName(p.name), p.checker, p, work, go, mineWho());
+    else go(work);
   }
   if (mineEl) {
     document.addEventListener('pointerdown', function (e) { if (mineUi.popId && !e.target.closest('.mr.open')) mineClosePop(); });
@@ -6145,7 +6503,8 @@
       if (ck) { p.checker = ck.dataset.mqChecker; mineSendConf(p); return; }
       var b = e.target.closest('[data-mq]'); if (!b) return;
       var a = b.dataset.mq;
-      if (a === 'ret') { openRet(p.id); return; }
+      var mt = row.dataset.mt || '';
+      if (a === 'ret') { openRet(p.id, mt); return; }
       if (a === 'eye') {
         var who = mineWho(), hf = (p.hiddenFor || []).slice(), ix = hf.indexOf(who);
         if (ix >= 0) hf.splice(ix, 1); else hf.push(who);
@@ -6169,17 +6528,14 @@
         mineUi.calY = cb[0]; mineUi.calM = cb[1] - 1; mineUi.pop = 'cal'; renderMine();
       } else if (a === 'pop-date' || a === 'pop-note') {
         var k = a === 'pop-date' ? 'date' : 'note';
-        if (mineUi.popId === p.id && (mineUi.pop === k || (k === 'date' && mineUi.pop === 'cal'))) { mineClosePop(); return; }
-        mineUi.pop = k; mineUi.popId = p.id; renderMine();
+        if (mineUi.popId === p.id && (mineUi.popT || '') === mt && (mineUi.pop === k || (k === 'date' && mineUi.pop === 'cal'))) { mineClosePop(); return; }
+        mineUi.pop = k; mineUi.popId = p.id; mineUi.popT = mt; renderMine();
       } else if (a === 'conf') {
         if (!p.checker) { mineUi.pop = 'checker'; mineUi.popId = p.id; renderMine(); return; }
         mineSendConf(p);
       } else if (a === 'approve') {
-        var done = doneStatusId(); if (!done) { toast('Crie um status "Concluído" em Configurações.'); return; }
-        skipStatusLog[p.id] = true;
-        changeStatus(p, done);
-        addComment(p, 'Aprovou o projeto. Movido para ' + byId(state.statuses, done).name + '.', 'sys');
-        mineDone(p, 'Projeto aprovado.');
+        if (mt) { var am = approveProject(p, [mt]); if (am) mineDone(p, am); }
+        else askApprove(p, function (amsg) { mineDone(p, amsg); });
       } else if (a === 'close') {
         mineClosePop();
       } else if (a === 'note-send') {
@@ -6429,9 +6785,10 @@
   }
 
   /* ---------- Versão ---------- */
-  var APP_VERSION = '3.10.1';
+  var APP_VERSION = '3.12.0';
   /* Histórico de versões: acrescentar a nova versão no topo a cada lançamento */
   var CHANGELOG = [
+    { v: '3.12.0', d: '02/12/2026', items: ['Conferente vê a disciplina em todo lugar: o sininho diz qual disciplina foi enviada; no Pessoal cada disciplina a conferir é uma linha própria, com Aprovar e Devolver só dela; na ficha, o quadro Para conferir lista cada disciplina com quem fez e há quanto tempo espera.', 'Mais de 2 dias esperando conferência: a linha fica marcada em amarelo.', 'Na caixa Conferência do Quadro, as disciplinas a conferir ficam destacadas e as outras apagadas.', 'Conferência por disciplina: ao enviar para conferência, escolhe quais disciplinas vão. O conferente aprova ou devolve só essas. Aprovada, a disciplina volta para andamento (pode ter sido só uma parte do trabalho); o projeto com várias disciplinas não vai sozinho para Concluído.', 'Quem ainda tem disciplina em andamento continua vendo o projeto em Seus projetos (Pessoal) e no filtro, mesmo com o projeto na caixa Conferência.', 'Responsável por disciplina (só quando o projeto tem 2 ou mais responsáveis): bolinha no fim da linha do andamento, na ficha, escolhendo entre os responsáveis do projeto. Se sobrar só um responsável, ele fica sozinho com as disciplinas que estão sem ninguém. Sem escolha, valem os responsáveis do projeto.', 'Na coluna Disciplina, a lupa mostra o que está em conferência. Ajustes devolvidos mostram a disciplina.', 'Com mais de uma disciplina em conferência, o conferente escolhe quais aprova e quais devolve; as outras continuam em conferência.'] },
     { v: '3.10.1', d: '01/12/2026', items: ['Prazo final no Quadro muda de cor igual ao prazo projeto: verde no prazo, amarelo até 2 dias, vermelho no dia e atrasado.'] },
     { v: '3.10.0', d: '01/12/2026', items: ['Dois prazos: Prazo projeto (o de antes, que continua valendo na Agenda, nas cores, no Pessoal e nas Estatísticas) e Prazo final (entrega ao cliente).', 'Na ficha os dois ficam lado a lado. No Quadro o Prazo final aparece embaixo do prazo projeto, com a letra F, em vermelho se já passou.'] },
     { v: '3.9.1', d: '30/11/2026', items: ['Disciplinas voltaram a ficar só com as 3 letras (Hid, San, Elé...) quando não cabem, no Quadro e no Pessoal. Tinha parado de funcionar na 3.7.0.'] },
